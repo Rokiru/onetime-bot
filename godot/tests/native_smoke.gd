@@ -52,7 +52,7 @@ func run():
  game.ridge_mode=true;game.ridge_load=3;game.begin_run()
  check(game.rig.spec.id=="rover" and game.rig.levels==[0,0,0],"Ridge uses fixed stock ROVER")
  check(not game.map_open and not game.hud_map.visible,"Driving map collapsed by default")
- var safe=game._snapshot();game.checkpoint();check(data.save.ridgeNative34.get("rules")=="godot34","Independent native ridge save")
+ var safe=game._snapshot();game.checkpoint();check(data.save.ridgeNative34.get("rules")==data.RULES,"Independent native ridge save")
  report.append({"scenario":"ridge","cargo":game.rig.remaining(),"map_open":game.map_open})
  game._destroy_run();await process_frame
  game.ridge_mode=false;game.selected=4;data.save.vehicle="rover";game.begin_run()

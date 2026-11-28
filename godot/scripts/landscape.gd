@@ -26,29 +26,43 @@ func build(owner_game,r: Dictionary):
  var shape=CollisionShape2D.new();var mesh=ConcavePolygonShape2D.new();mesh.segments=segments;shape.shape=mesh
  ground.add_child(shape);add_child(ground)
  for rock in r.get("rocks",[]):
-  var body=RigidBody2D.new();body.mass=20.;body.position=Vector2(float(rock.x),Data.height_at(r,float(rock.x))-.3);body.collision_layer=1;body.collision_mask=2|4
+  var body=RigidBody2D.new();body.mass=20.;body.position=Vector2(float(rock.x),Data.height_at(r,float(rock.x))-.3);body.collision_layer=1 if game.run_rules=="godot34" else 8;body.collision_mask=2|4 if game.run_rules=="godot34" else 1|2|4|16
   var c=CollisionShape2D.new();var circle=CircleShape2D.new();circle.radius=float(rock.get("r",.24));c.shape=circle;body.add_child(c);add_child(body);rocks.append(body)
+  var visual=Polygon2D.new();var vertices=PackedVector2Array()
+  for n in range(7):vertices.append(Vector2.from_angle(n*TAU/7.)*circle.radius*(.86 if n%2==0 else 1.))
+  visual.polygon=vertices;visual.color=surface_color.lightened(.12);body.add_child(visual)
  queue_redraw()
+func _supported(x: float) -> bool:
+ for key in ["gap","bridge","liftBridge"]:
+  var span=route.get(key)
+  if span is Dictionary and x>float(span.from) and x<float(span.to):return false
+ return true
 func _draw():
  if route.is_empty():return
- var p=PackedVector2Array()
- for point in route.profile:p.append(Vector2(point[0],point[1]))
- p.append(Vector2(float(route.profile[-1][0]),38));p.append(Vector2(float(route.profile[0][0]),38))
- draw_colored_polygon(p,road_color.darkened(.35))
+ var strips: Array=[]
  var top=PackedVector2Array()
- for point in route.profile:top.append(Vector2(point[0],point[1]))
- for i in range(3):
-  var band=PackedVector2Array()
-  for point in top:band.append(point+Vector2(0,i*.20))
-  draw_polyline(band,surface_color.darkened(i*.14),.19,false)
+ for point in route.profile:
+  if not _supported(float(point[0])):
+   if not top.is_empty():strips.append(top);top=PackedVector2Array()
+  else:top.append(Vector2(point[0],point[1]))
+ if not top.is_empty():strips.append(top)
+ for strip in strips:
+  if strip.size()<2:continue
+  var fill=strip.duplicate();fill.append(Vector2(strip[-1].x,38));fill.append(Vector2(strip[0].x,38));draw_colored_polygon(fill,road_color.darkened(.35))
+  for i in range(3):
+   var band=PackedVector2Array()
+   for point in strip:band.append(point+Vector2(0,i*.20))
+   draw_polyline(band,surface_color.darkened(i*.14),.19,false)
  var rng=RandomNumberGenerator.new();rng.seed=int(route.get("seed",int(route.get("id",0))+50))*67
  for n in range(int(float(route.length)/2.0)):
   var x=rng.randf_range(-10,float(route.length)+15)
+  if not _supported(x):continue
   var y=Data.height_at(route,x)+rng.randf_range(.6,7.)
   var k=rng.randf_range(.03,.10)
   draw_line(Vector2(x,y),Vector2(x+k*2.,y-.05),road_color.lightened(.22),k)
  for n in range(int(float(route.length)/3.)):
   var x=n*3.1+2.
+  if not _supported(x):continue
   var y=Data.height_at(route,x)
   if theme!=3 and theme!=5:
    for blade in range(3):draw_line(Vector2(x+blade*.06,y-.04),Vector2(x+blade*.06-.04,y-.18-rng.randf()*.11),surface_color.darkened(.34),.025)
@@ -97,44 +111,53 @@ func _site(x: float,kind: String,_title: String):
  draw_line(Vector2(left-.5,y+.03),Vector2(left+width+.8,y+.03),Color("cbd0b1"),.08)
 func _style(color: Color) -> StyleBoxFlat:
  var box=StyleBoxFlat.new();box.bg_color=color;box.set_corner_radius_all(1);return box
+class CachedBand extends Node2D:
+ var shapes: Array=[]
+ var trunks=PackedVector2Array()
+ var colour=Color.WHITE
+ func _draw():
+  for p in shapes:draw_colored_polygon(p,colour)
+  for n in range(0,trunks.size(),2):draw_line(trunks[n],trunks[n+1],colour.darkened(.1),2.)
 class Backdrop extends Node2D:
  var game
- var region := 0
- var night := false
- var motion := 0.0
- var palette_region := -1
+ var region=0
+ var night=false
+ var cached_key=""
+ var bands: Array=[]
  var sky_texture: GradientTexture2D
  const PALETTES=[ ["c5b5a6","ecd5b3","798c99","486c78","214854"], ["cbb0b2","efd2b5","9b8d9e","6f758a","414c66"], ["182c48","405778","4c647f","334b6a","223d55"], ["e3bba7","f5dab0","bca89b","829c9c","3d707b"], ["91b5b9","d2d9c7","749fa5","4d7f8c","285564"], ["c4dce0","edf2df","b3ced3","86acbc","47788e"], ["b0a2b4","ebc1aa","817e99","595c7b","323d5c"], ["bdd1ba","ede0b6","88afa6","5e8c92","2c6370"] ]
- func _process(delta):
-  motion+=delta
-  if palette_region!=region:
-   palette_region=region
-   var gradient=Gradient.new();gradient.colors=PackedColorArray([Color(PALETTES[region%8][0]),Color(PALETTES[region%8][1])]);gradient.offsets=PackedFloat32Array([0.,1.])
-   sky_texture=GradientTexture2D.new();sky_texture.gradient=gradient;sky_texture.width=4;sky_texture.height=256;sky_texture.fill_from=Vector2.ZERO;sky_texture.fill_to=Vector2(0,1)
-  queue_redraw()
+ func _process(_delta):
+  var size=get_viewport_rect().size
+  var key=str(region)+str(night)+str(size)
+  if key!=cached_key:cached_key=key;_rebuild(size);queue_redraw()
+  var cam=game.camera.position.x if game!=null and game.camera!=null else 0.
+  for i in range(bands.size()):bands[i].position.x=-fposmod(cam*(.7+i*.5 if i<3 else 2.),size.x)
+ func _rebuild(size: Vector2):
+  for band in bands:band.queue_free()
+  bands=[]
+  var c=PALETTES[region%8]
+  var gradient=Gradient.new();gradient.colors=PackedColorArray([Color(c[0]),Color(c[1])]);gradient.offsets=PackedFloat32Array([0.,1.])
+  sky_texture=GradientTexture2D.new();sky_texture.gradient=gradient;sky_texture.width=4;sky_texture.height=256;sky_texture.fill_from=Vector2.ZERO;sky_texture.fill_to=Vector2(0,1)
+  for layer in range(3):
+   var band=CachedBand.new();band.colour=Color(c[2+layer]);add_child(band);bands.append(band)
+   for tile in range(2):
+    var points=PackedVector2Array([Vector2(tile*size.x,size.y)])
+    for n in range(31):
+     var phase=n*TAU/30.
+     var y=size.y*(.51+layer*.10)-(sin(phase*2.+layer)+sin(phase+.8)*.7+cos(phase*4.)*.2)*size.y*(.11-layer*.02)
+     points.append(Vector2((tile+n/30.)*size.x,y))
+    points.append(Vector2((tile+1)*size.x,size.y));band.shapes.append(points)
+  var forest=CachedBand.new();forest.colour=Color(c[4]);add_child(forest);bands.append(forest)
+  for tile in range(2):
+   for n in range(30):
+    var x=(tile+n/30.)*size.x;var y=size.y*.78+sin(n*1.7)*size.y*.035;var h=size.y*(.06+fmod(n*.037,.10))
+    forest.trunks.append(Vector2(x,y));forest.trunks.append(Vector2(x,y-h))
+    for branch in range(3):
+     var peak=y-h+branch*h*.22;var width=h*(.19+branch*.075)
+     forest.shapes.append(PackedVector2Array([Vector2(x,peak),Vector2(x-width,peak+h*.45),Vector2(x+width,peak+h*.45)]))
  func _draw():
   var size=get_viewport_rect().size
-  var c=PALETTES[region%8]
   if sky_texture!=null:draw_texture_rect(sky_texture,Rect2(Vector2.ZERO,size),false)
-  else:draw_rect(Rect2(Vector2.ZERO,size),Color(c[0]))
-  draw_circle(Vector2(size.x*.79,size.y*.25),size.y*.075,Color("f4dfa7") if not night else Color("d9e4dc"))
-  var cam=game.camera.position.x if game!=null and game.camera!=null else motion*.5
-  for layer in range(3):
-   var points=PackedVector2Array();points.append(Vector2(-10,size.y))
-   for n in range(-2,19):
-    var x=n*size.x/15.-fmod(cam*(.7+layer*.5),size.x/15.)
-    var index=n+floor(cam*(.7+layer*.5)/(size.x/15.))
-    var y=size.y*(.51+layer*.10)-(sin(index*.68+layer)+sin(index*.23+.8)*.7+cos(index*1.31)*.2)*size.y*(.11-layer*.02)
-    points.append(Vector2(x,y))
-   points.append(Vector2(size.x+10,size.y));draw_colored_polygon(points,Color(c[2+layer]))
-  for n in range(34):
-   var x=n*size.x/30.-fmod(cam*2.,size.x/30.)
-   var y=size.y*.78+sin(n*1.7)*size.y*.035
-   var h=size.y*(.06+fmod(n*.037,.10))
-   draw_line(Vector2(x,y),Vector2(x,y-h),Color(c[4]).darkened(.10),2.)
-   for branch in range(3):
-    var peak=y-h+branch*h*.22
-    var width=h*(.19+branch*.075)
-    draw_colored_polygon(PackedVector2Array([Vector2(x,peak),Vector2(x-width,peak+h*.45),Vector2(x+width,peak+h*.45)]),Color(c[4]))
+  draw_circle(Vector2(size.x*.79,size.y*.25),size.y*.075,Color("d9e4dc") if night else Color("f4dfa7"))
   if night:
    for n in range(28):draw_circle(Vector2(fmod(n*117.3,size.x),fmod(n*71.1,size.y*.4)),1.3,Color("c8ddd9"))

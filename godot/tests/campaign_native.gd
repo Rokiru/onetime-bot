@@ -2,9 +2,13 @@ extends SceneTree
 var game
 var results=[]
 var scenarios=range(72)
+var requested_car=""
+var stock=false
 func _initialize():
  for arg in OS.get_cmdline_user_args():
-  if arg.begins_with("--routes="):scenarios=arg.trim_prefix("--routes=").split(",").map(func(value):return int(value))
+  if arg.begins_with("--routes="):scenarios=Array(arg.trim_prefix("--routes=").split(",")).map(func(value):return int(value))
+  if arg.begins_with("--car="):requested_car=arg.trim_prefix("--car=")
+  if arg=="--stock":stock=true
  call_deferred("run")
 func controls():
  var s=game.rig
@@ -57,9 +61,11 @@ func run():
   game._destroy_run();await process_frame
   game.ridge_mode=id==-1;game.selected=maxi(0,id);game.ridge_load=1;game.urgent=false
   data.save.vehicle="scrambler" if data.roads[maxi(0,id)].get("gap") is Dictionary else "cedar" if data.roads[maxi(0,id)].get("cargo")=="logs" else "bison" if data.roads[maxi(0,id)].get("requires")=="mule" else "tanker" if data.roads[maxi(0,id)].get("cargo")=="liquid" else "bison" if id==48 else "rover"
+  if requested_car!="":data.save.vehicle=requested_car
   var car=data.pick(data.roads[maxi(0,id)]);data.save.setups[car]="trail" if data.vehicle(car).family in ["timber","mule"] else "standard"
   data.save.vehicle=car
-  data.install("tires","mud")
+  if not stock:data.install("tires","mud")
+  else:data.save.builds31[car]=data.config(car,true);data.save.setups[car]="standard"
   data.save.nativeRun34={};data.save.ridgeNative34={};game.begin_run()
   var checkpoint_count=0
   for n in range(15000):

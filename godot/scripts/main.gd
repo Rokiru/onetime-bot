@@ -1,6 +1,9 @@
 extends Node2D
 const Rig = preload("res://scripts/rig.gd")
 const Landscape = preload("res://scripts/landscape.gd")
+const Coach35=preload("res://scripts/coach35.gd")
+var coach=Coach35.new()
+const Career35=preload("res://scripts/career35.gd")
 const Synth = preload("res://scripts/audio.gd")
 var ui: Control
 var hud: Control
@@ -27,6 +30,7 @@ var ridge_load := 1
 var branch := "pending"
 var urgent := false
 var run_id := ""
+var run_rules := "godot35"
 var run_time := 0.0
 var coins := 0
 var penalty := 0
@@ -49,6 +53,8 @@ var brake_pressed := false
 var touch_gas := -1
 var touch_brake := -1
 var gas_rect := Rect2()
+var gas_panel: Panel
+var brake_panel: Panel
 var brake_rect := Rect2()
 var next_autosave := 5.0
 var next_safe := 20.0
@@ -84,7 +90,7 @@ const CHAPTERS=[{"id":0,"title":"Вернуть свет","flag":"workshopPowere
 func _ready():
  process_mode=Node.PROCESS_MODE_ALWAYS
  RenderingServer.set_default_clear_color(INK)
- if DisplayServer.get_name()!="headless":Engine.max_fps=30
+ if DisplayServer.get_name()!="headless":Engine.max_fps=60
  selected=int(Data.save.selected)
  ridge_mode=Data.save.get("hubJob29","")=="ridge"
  garage_car=str(Data.save.vehicle)
@@ -111,7 +117,9 @@ func _notification(what):
  elif what==NOTIFICATION_WM_GO_BACK_REQUEST:
   if mode=="drive":pause_game()
   elif mode=="pause":resume_game()
-  elif mode=="hub":_settings()
+  elif mode=="hub":
+   if ui.get_node_or_null("Modal")!=null:_hub()
+   else:Data.persist();get_tree().quit()
 func _style(color: Color, border:=false) -> StyleBoxFlat:
  var s=StyleBoxFlat.new();s.bg_color=color;s.set_corner_radius_all(8)
  s.content_margin_left=14;s.content_margin_right=14;s.content_margin_top=9;s.content_margin_bottom=9
@@ -132,7 +140,8 @@ func _safe() -> Rect2:
   var physical=DisplayServer.get_display_safe_area()
   var screen=DisplayServer.window_get_size()
   if screen.x>0 and screen.y>0:
-   margin.x=maxf(24.,float(physical.position.x)*size.x/screen.x+8.)
+   margin.x=maxf(24.,maxf(float(physical.position.x),float(screen.x-physical.end.x))*size.x/screen.x+8.)
+   if physical.size.y>0:margin.y=maxf(16.,maxf(float(physical.position.y),float(screen.y-physical.end.y))*size.y/screen.y+8.)
  return Rect2(margin,Vector2(size.x-margin.x*2.,size.y-margin.y*2.))
 func _column(parent: Node) -> VBoxContainer:
  var c=VBoxContainer.new();c.add_theme_constant_override("separation",12);parent.add_child(c);return c
@@ -147,7 +156,7 @@ func _clear_ui():
  hud.visible=false
 func _hub():
  mode="hub";get_tree().paused=true;
- if DisplayServer.get_name()!="headless":Engine.max_fps=30
+ if DisplayServer.get_name()!="headless":Engine.max_fps=60
  gas_level=0.;brake_pressed=false;touch_gas=-1;touch_brake=-1
  if world!=null:world.visible=false
  if rig!=null:
@@ -169,7 +178,7 @@ func _hub():
  elif tab=="Гараж":_garage(body)
  else:_career(body)
  var footer=HBoxContainer.new();root.add_child(footer)
- var status=_label("0.34 / GODOT    •    "+("КАРЬЕРА" if Data.profile=="career" else "СВОБОДНАЯ ЕЗДА")+"    •    72 ДОРОГИ / 16 МАШИН",15,MUTED)
+ var status=_label("0.35 / GODOT    •    "+("КАРЬЕРА" if Data.profile=="career" else "СВОБОДНАЯ ЕЗДА")+"    •    72 ДОРОГИ / 16 МАШИН",15,MUTED)
  status.size_flags_horizontal=Control.SIZE_EXPAND_FILL;footer.add_child(status)
  if Data.save.has("legacyCheckpoint34"):footer.add_child(_button("Архив поездки 0.33",func():_legacy_notice()))
 func _contracts(parent: Node):
@@ -193,11 +202,22 @@ func _contracts(parent: Node):
  details.add_child(_label("ИСПЫТАНИЕ" if ridge_mode else str(Data.catalog.regions[int(r.region)]).to_upper(),17,GOLD))
  details.add_child(_label("ГРЕБЕНЬ" if ridge_mode else str(r.name).to_upper(),44,PAPER,display_font))
  details.add_child(_label("Три привала. Забери очки или вези груз до следующего. Авария обнуляет попытку." if ridge_mode else str(r.story.get("cargo","Доставка"))+"\n"+str(r.story.get("radio","Береги груз и остановись на базе.")),20))
+ var cargo_names={"crates":"ящики","logs":"брёвна","liquid":"жидкость","generator":"генератор","waterkit":"насос"}
+ details.add_child(_label(str(int(float(r.length)*3.))+" м · "+str(cargo_names.get(r.get("cargo","crates"),"груз"))+" · "+str(int(r.get("reward",0)))+" ●",18,GOLD))
+ var hazards=[]
+ if r.get("gap") is Dictionary:hazards.append("Разрыв: нужен разгон, багги легче выровнять в воздухе")
+ if r.get("bridge") is Dictionary or r.get("liftBridge") is Dictionary:hazards.append("Мост: тихий въезд, плавная тяга")
+ if not r.get("fords",[]).is_empty():hazards.append("Брод: 4L и ровная тяга")
+ if r.get("kind")=="careful":hazards.append("Хрупкий груз: нужен весь заказ")
+ if r.get("kind")=="eco":hazards.append("Экономия: нужен резерв в баке")
+ if not hazards.is_empty():details.add_child(_label(" · ".join(hazards),17,MUTED))
  var preview=RoadPreview.new();preview.road=r;preview.custom_minimum_size.y=112;details.add_child(preview)
  if ridge_mode:
   var choice=HBoxContainer.new();details.add_child(choice)
   for count in [1,3]:choice.add_child(_button(str(count)+" ЯЩИК"+(" ✓" if ridge_load==count else ""),func():ridge_load=count;_hub()))
-  var current_record=Data.save.ridgeRecords34.get(str(ridge_load),{})
+  var current_record=Data.save.ridgeRecords35.get(str(ridge_load),{})
+  var prior=Data.save.ridgeRecords34.get(str(ridge_load),{})
+  if not prior.is_empty():details.add_child(_label("Архив 0.34 · "+str(int(prior.get("score",0)))+" очков",16,MUTED))
   var archive_record=Data.save.get("ridgeRecords25",{}).get(str(ridge_load),{})
   details.add_child(_label("Рекорд Godot · "+str(int(current_record.get("score",0)))+" очков",20,GOLD))
   if not archive_record.is_empty():details.add_child(_label("Архив 0.33 · "+str(int(archive_record.get("score",0)))+" очков — другая физика",16,MUTED))
@@ -210,7 +230,9 @@ func _contracts(parent: Node):
   details.add_child(_label(" → ".join(tasks)+(" → база" if not tasks.is_empty() else "Финиш: остановись в зоне приёмки и держи тормоз"),18,GOLD))
   var picked=Data.pick(r)
   details.add_child(_label((Data.vehicle(picked).name+" · "+{"standard":"Универсал","trail":"Тяга","economy":"Эконом"}.get(Data.save.setups[picked],"Универсал")) if picked!="" else "Нужна подходящая машина в гараже",22))
-  var record=Data.save.stats[selected].get("native34",{})
+  var record=Data.save.stats[selected].get("native35",{})
+  var prior=Data.save.stats[selected].get("native34",{})
+  if prior.has("time"):details.add_child(_label("Архив 0.34 · "+str(snappedf(float(prior.time),.1))+" с",16,MUTED))
   if record.has("time"):details.add_child(_label("Рекорд Godot · "+str(snappedf(float(record.time),.1))+" с · "+str(int(record.get("stars",0)))+" / 3",18,GOLD))
   var old=Data.save.stats[selected].get("pace30",{})
   if old.has("time"):details.add_child(_label("Архив 0.33 · "+str(snappedf(float(old.time),.1))+" с — другая физика",16,MUTED))
@@ -230,6 +252,8 @@ func _garage(parent: Node):
  var left=_column(parent);left.size_flags_horizontal=Control.SIZE_EXPAND_FILL;left.size_flags_stretch_ratio=1.05
  var m=Data.vehicle(garage_car)
  left.add_child(_label(m.name,52,GOLD,display_font));left.add_child(_label(m.tag,20))
+ var experience=Data.save.vehicleJobs35.get(m.id,{"deliveries":0,"clean":0})
+ left.add_child(_label("Рейсов: "+str(int(experience.deliveries))+" · бережных: "+str(experience.get("cleanRoads",[]).size())+" / 3 разных дорог до освоения",17,MUTED))
  var preview=VehiclePreview.new();preview.spec=m;preview.kit=Data.config(garage_car);preview.paint_color=Data.paint(garage_car);preview.custom_minimum_size.y=160;left.add_child(preview)
  left.add_child(_label(str(m.get("description",m.tag))+"\nМасса: "+str(int(m.mass))+" кг · "+str(m.get("axles",[0,1]).size())+" оси",18,MUTED))
  var shelf=_scroll(left,true);shelf.custom_minimum_size.y=100;shelf.size_flags_vertical=0
@@ -286,6 +310,18 @@ func _career(parent: Node):
  for c in CHAPTERS:
   var done=bool(Data.save.get(c.flag,false)) if c.has("flag") else int(Data.save.stats[int(c.id)].get("wins",0))>0
   list.add_child(_button(("✓  " if done else "→  ")+c.title+" · "+Data.roads[int(c.id)].name,func():selected=int(c.id);ridge_mode=false;tab="Рейсы";_hub()))
+ list.add_child(_label("ДАЛЬШЕ — ВЕСЬ КРАЙ",32,GOLD,display_font))
+ list.add_child(_label("72 доставки. Знак мастера: все дороги региона и в среднем две звезды. Освоение машины: три разные дороги без потерь и сильных повреждений. Премии выдаются один раз.",18,MUTED))
+ for region in Career35.regions(Data.save,Data.catalog):
+  var label=region.name+" · "+str(region.wins)+" / "+str(region.roads)+" дорог · "+str(region.stars)+" / "+str(int(region.roads)*3)+" ★"
+  var next_id=int(region.next)
+  list.add_child(_button(label,func():
+   if next_id>=0:selected=next_id;ridge_mode=false;tab="Рейсы";_hub()))
+ var pending=Career35.available(Data.save,Data.catalog)
+ if pending>0:list.add_child(_button("Забрать заслуженные премии · "+str(pending)+" ●",func():Career35.settle(Data.save,Data.catalog);Data.persist();_hub(),true))
+ for goal in Career35.goals(Data.save,Data.catalog):
+  var claimed=Data.save.career35Awards.has(goal.id)
+  list.add_child(_label(("✓ " if claimed else "→ ")+goal.title+" · "+str(mini(int(goal.current),int(goal.target)))+" / "+str(goal.target)+" · "+str(goal.reward)+" ●"+(" · нужны все рейсы" if not goal.get("eligible",true) else ""),19,PAPER if claimed else MUTED))
  list.add_child(_label("Рекорды старой физики сохранены в истории. Заезды Godot имеют отдельные время, призраков и очки «Гребня».",18,MUTED))
 func _legacy_notice():
  _dialog("Старая поездка сохранена", "Кошелёк, покупки и карьера импортированы. Состояние решателя Planck не совместимо с новой физикой Godot. Оно оставлено в архиве без изменений. Новый выезд начинается только по твоему нажатию; прогресс за прошлые доставки сохраняется.",[{"text":"Понятно","call":func():_hub()}])
@@ -293,7 +329,7 @@ func _settings():
  var entries=[{"text":"Звук: "+("ВКЛ" if Data.save.sound else "ВЫКЛ"),"call":func():Data.save.sound=not Data.save.sound;Data.persist();_settings()}, {"text":"Музыка: "+("ВКЛ" if Data.save.music else "ВЫКЛ"),"call":func():Data.save.music=not Data.save.music;Data.persist();_settings()}, {"text":"Карьера / свободная езда","call":_switch_profile_request}, {"text":"Об игре и конфиденциальность","call":func():_about()}, {"text":"Назад","call":_close_dialog}]
  _dialog("Настройки", "Офлайн · без рекламы и покупок за реальные деньги. Профили хранятся отдельно.",entries)
 func _about():
- _dialog("Dustrivo 0.34 / Godot", "Sergey Kempinen\nПоддержка: arturovich2k19@gmail.com\n\nИгра не отправляет данные и не содержит рекламы или аналитики. Прогресс, настройки и записи движения хранятся только на устройстве. Для удаления: Настройки Android → Приложения → Dustrivo → Очистить данные. Это удалит оба профиля. Добровольное письмо в поддержку обрабатывается только для ответа и решения обращения; удаление переписки можно запросить по адресу выше.\n\nGodot — MIT; шрифты Open Sans — Apache 2.0, Oswald — SIL OFL. Полные лицензии включены в ресурсы.",[{"text":"Назад","call":_close_dialog}])
+ _dialog("Dustrivo 0.35 / Godot", "Sergey Kempinen\nПоддержка: arturovich2k19@gmail.com\n\nИгра не отправляет данные и не содержит рекламы или аналитики. Прогресс, настройки и записи движения хранятся только на устройстве. Для удаления: Настройки Android → Приложения → Dustrivo → Очистить данные. Это удалит оба профиля. Добровольное письмо в поддержку обрабатывается только для ответа и решения обращения; удаление переписки можно запросить по адресу выше.\n\nGodot — MIT; шрифты Open Sans — Apache 2.0, Oswald — SIL OFL. Полные лицензии включены в ресурсы.",[{"text":"Назад","call":_close_dialog}])
 func _dialog(title: String,text: String,actions: Array):
  for child in ui.get_children():
   if child.name=="Modal":child.queue_free()
@@ -324,6 +360,8 @@ func _destroy_run():
  if world!=null:world.queue_free();world=null
  bridge_bodies=[];barrier_bodies=[];dynamic_planks=[]
 func begin_run(saved: Dictionary={}):
+ run_rules=str(saved.get("rules",Data.RULES))
+ if run_rules not in ["godot34","godot35"]:_hub();message("Неизвестная версия поездки. Сохранение оставлено без изменений.");return
  get_tree().paused=false
  if DisplayServer.get_name()!="headless":Engine.max_fps=60
  _destroy_run();_clear_ui();ui.visible=false;hud.visible=true
@@ -354,7 +392,7 @@ func begin_run(saved: Dictionary={}):
  _build_road()
  rig=Rig.new();rig.name="Truck";rig.process_mode=Node.PROCESS_MODE_PAUSABLE;add_child(rig);var definition=Data.vehicle(car_id)
  if ridge_mode:definition.mass=714.;definition.torque=36.;definition.speed=19.5;definition.gripFactor=1.15
- rig.configure(self,definition,kit,levels,color,setup)
+ rig.rules=run_rules;rig.configure(self,definition,kit,levels,color,setup)
  rig.position=Vector2(6,Data.height_at(route,6)-(.67+rig.radius+.04))
  rig.load_cargo(route,ridge_load if ridge_mode else 0)
  rig.fuel=float(route.get("fuelStart",100));rig.health=float(route.get("conditionStart",100));rig.heat=float(route.get("heatStart",35))
@@ -373,8 +411,9 @@ func begin_run(saved: Dictionary={}):
  camera.position=rig.position+Vector2(3,-1.5);camera.zoom=Vector2(40,40)
  sky.region=int(route.region);sky.night=int(route.region)==2 or str(route.get("weather",""))=="night"
  mode="drive";gas_level=0.;brake_pressed=false;touch_gas=-1;touch_brake=-1;parking_hold=false;map_open=false;ghost_data={}
+ coach.begin(Data.save,rig.position.x)
  _load_ghost();_build_hud()
- if not Data.save.tutorialDone and not ridge_mode:message("Газ — плавно. Тормози ДО спуска. Держи тормоз после остановки для заднего хода.",8.)
+ if not Data.save.tutorialDone and not ridge_mode:message("Нажми газ, затем отпускай его перед вершиной. Тормози ДО спуска. Держи тормоз после остановки для заднего хода.",8.)
  if not saved.is_empty():
   if saved.get("phase","")=="camp":_camp_offer()
   elif saved.get("phase","")=="fork":_fork()
@@ -420,8 +459,10 @@ func _build_hud():
  hud_map=RoadPreview.new();hud_map.road=route;hud_map.position=Vector2(size.x-safe.position.x-390,safe.position.y+81);hud_map.size=Vector2(390,64);hud_map.visible=map_open;hud_map.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.add_child(hud_map)
  var pedal_y=size.y-safe.position.y-112
  brake_rect=Rect2(Vector2(safe.position.x,pedal_y),Vector2(228,108));gas_rect=Rect2(Vector2(size.x-safe.position.x-228,pedal_y),Vector2(228,108))
- for entry in [{"rect":brake_rect,"text":"ТОРМОЗ\nдержать → назад"},{"rect":gas_rect,"text":"ГАЗ\nплавный нажим"}]:
+ for entry in [{"rect":brake_rect,"text":"ТОРМОЗ\nдержать → назад"},{"rect":gas_rect,"text":"ГАЗ\nотпусти до спуска"}]:
   var panel=Panel.new();panel.position=entry.rect.position;panel.size=entry.rect.size;panel.mouse_filter=Control.MOUSE_FILTER_IGNORE;panel.add_theme_stylebox_override("panel",_style(Color(.10,.18,.23,.83),true));hud.add_child(panel)
+  if entry.rect==gas_rect:gas_panel=panel
+  else:brake_panel=panel
   var text=_label(entry.text,23,PAPER,display_font);text.position=Vector2(20,15);text.size=entry.rect.size-Vector2(40,20);panel.add_child(text)
  gear_button=_button("4L" if rig.low else "4H",func():
   if rig.grounded>0 and absf(rig.linear_velocity.x)<3.5:rig.low=not rig.low;gear_button.text="4L" if rig.low else "4H"
@@ -436,7 +477,7 @@ func _input(event):
  if mode!="drive":return
  if event is InputEventScreenTouch:
   if event.pressed:
-   if gas_rect.has_point(event.position):touch_gas=event.index;gas_level=clampf(1.-(event.position.y-gas_rect.position.y)/gas_rect.size.y,.15,1.)
+   if gas_rect.has_point(event.position):touch_gas=event.index;gas_level=1.
    if brake_rect.has_point(event.position):touch_brake=event.index;brake_pressed=true
   else:
    if touch_gas==event.index:touch_gas=-1;gas_level=0.
@@ -444,10 +485,10 @@ func _input(event):
  elif event is InputEventScreenDrag and event.index==touch_brake:
   brake_pressed=brake_rect.grow(35).has_point(event.position)
  elif event is InputEventScreenDrag and event.index==touch_gas:
-  gas_level=clampf(1.-(event.position.y-gas_rect.position.y)/gas_rect.size.y,.12,1.) if gas_rect.grow(35).has_point(event.position) else 0.
+  gas_level=1. if gas_rect.grow(35).has_point(event.position) else 0.
  elif event is InputEventMouseButton and event.device!=InputEvent.DEVICE_ID_EMULATION and event.button_index==MOUSE_BUTTON_LEFT:
   if not event.pressed:gas_level=0.;brake_pressed=false
-  elif gas_rect.has_point(event.position):gas_level=.70
+  elif gas_rect.has_point(event.position):gas_level=1.
   elif brake_rect.has_point(event.position):brake_pressed=true
  if event is InputEventKey and event.pressed and event.keycode==KEY_Q and rig.grounded and absf(rig.linear_velocity.x)<3.5:rig.low=not rig.low;gear_button.text="4L" if rig.low else "4H"
  if event is InputEventKey and event.pressed and event.keycode==KEY_E:_winch_action()
@@ -456,6 +497,8 @@ func _process(delta):
   toast.visible=Time.get_ticks_msec()/1000.<toast_until
   toast.position=Vector2(30,get_viewport_rect().size.y-180);toast.size=Vector2(get_viewport_rect().size.x-60,45);toast.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
  if mode!="drive" or rig==null:return
+ if is_instance_valid(gas_panel):gas_panel.self_modulate=Color(1.5,1.4,1.1) if rig.gas>.01 else Color.WHITE
+ if is_instance_valid(brake_panel):brake_panel.self_modulate=Color(1.5,1.4,1.1) if rig.braking else Color.WHITE
  var p=rig.position;var speed=rig.linear_velocity.x
  var look=clampf(speed*.35,-2.,4.5)
  var target=p+Vector2(look,-1.5)
@@ -479,6 +522,7 @@ func _physics_process(delta):
  if Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT):gas=1.
  if Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_SPACE):brake=true
  rig.gas=gas;rig.braking=brake
+ coach.observe(self,delta,gas,brake)
  parking_hold=false
  _tasks(delta,gas,brake)
  for deck in bridge_bodies:
@@ -517,7 +561,7 @@ func _physics_process(delta):
  if not ridge_mode and selected==0 and branch=="pending" and rig.position.x>=36.:
   _fork();return
  if ridge_mode and camp<3 and rig.position.x>=float(route.camps[camp].x):_camp();return
- if run_time>=next_autosave:next_autosave=run_time+5.;checkpoint()
+ if run_time>=next_autosave:next_autosave=run_time+5.;checkpoint(true)
  if rig.position.x>next_safe and rig.grounded>0 and absf(angle)<.15 and absf(rig.linear_velocity.y)<.4 and absf(rig.linear_velocity.x)<4. and depth<.05 and rig.health>45.:
   next_safe=rig.position.x+20.
   var safe=_snapshot()
@@ -645,18 +689,18 @@ func _camp_offer():
 func _snapshot() -> Dictionary:
  var planks=[]
  for b in dynamic_planks:planks.append({"p":[b.position.x,b.position.y],"v":[b.linear_velocity.x,b.linear_velocity.y],"a":b.rotation,"w":b.angular_velocity})
- return {"rules":Data.RULES,"phase":mode,"air_time":air_time,"last_air":last_air,"winch_left":winch_left,"winch_anchor":[winch_anchor.x,winch_anchor.y],"planks":planks,"id":-1 if ridge_mode else selected,"load":ridge_load,"branch":branch,"urgent":urgent,"run_id":run_id,"time":run_time,"coins":coins,"penalty":penalty,"recoveries":recoveries,"camp":camp,"delivered_litres":delivered_litres,"landing_points":landing_points,"last_award":last_award,"winch_charges":winch_charges,"car":rig.spec.id,"levels":rig.levels.duplicate(),"kit":rig.kit.duplicate(true),"paint":rig.paint_color.to_html(),"setup":rig.setup,"rig":rig.snapshot(),"tow":tow.snapshot() if tow!=null else {},"attached":tow_joint!=null,"stops":stop_states.duplicate(true),"gates":gate_states.duplicate(true),"services":service_states.duplicate(true),"checks":check_states.duplicate(true),"sectors":sector_states.duplicate(true),"trace":trace.duplicate(true),"items":items.duplicate(true)}
-func checkpoint() -> bool:
+ return {"rules":run_rules,"phase":mode,"air_time":air_time,"last_air":last_air,"winch_left":winch_left,"winch_anchor":[winch_anchor.x,winch_anchor.y],"planks":planks,"id":-1 if ridge_mode else selected,"load":ridge_load,"branch":branch,"urgent":urgent,"run_id":run_id,"time":run_time,"coins":coins,"penalty":penalty,"recoveries":recoveries,"camp":camp,"delivered_litres":delivered_litres,"landing_points":landing_points,"last_award":last_award,"winch_charges":winch_charges,"car":rig.spec.id,"levels":rig.levels.duplicate(),"kit":rig.kit.duplicate(true),"paint":rig.paint_color.to_html(),"setup":rig.setup,"rig":rig.snapshot(),"tow":tow.snapshot() if tow!=null else {},"attached":tow_joint!=null,"stops":stop_states.duplicate(true),"gates":gate_states.duplicate(true),"services":service_states.duplicate(true),"checks":check_states.duplicate(true),"sectors":sector_states.duplicate(true),"trace":trace.duplicate(true),"items":items.duplicate(true)}
+func checkpoint(background:=false) -> bool:
  if rig==null or mode not in ["drive","pause","camp","fork"]:return false
  var data=_snapshot()
  if ridge_mode:Data.save.ridgeNative34=data
  else:Data.save.nativeRun34=data
- return Data.persist()
+ return Data.persist_async() if background else Data.persist()
 func pause_game():
  if mode!="drive":return
  checkpoint();mode="pause";rig.gas=0.;rig.braking=false;gas_level=0.;brake_pressed=false;touch_gas=-1;touch_brake=-1;get_tree().paused=true;_pause_overlay()
 func _pause_overlay():
- _dialog("Рейс сохранён", "Машина и груз ждут. Ничего не движется до продолжения.",[{"text":"Продолжить","call":func():resume_game()},{"text":"В диспетчерскую","call":func():checkpoint();_hub()},{"text":"Настройки","call":func():_settings()}])
+ _dialog("Ошибка сохранения" if Data.save_error else "Рейс сохранён", "Освободи место на устройстве и повтори сохранение перед выходом." if Data.save_error else "Машина и груз ждут. Ничего не движется до продолжения.",[{"text":"Продолжить","call":func():resume_game()},{"text":"В диспетчерскую","call":func():checkpoint();_hub()},{"text":"Настройки","call":func():_settings()}])
 func resume_game():
  if DisplayServer.get_name()!="headless":Engine.max_fps=60
  _clear_ui();ui.visible=false;mode="drive";get_tree().paused=false;_build_hud()
@@ -683,11 +727,13 @@ func _settle(won: bool,reason: String,bank: int):
  if rig.remaining()==rig.cargo.size() and rig.integrity>=95.:rating=2
  if rating==2 and sector_states.all(func(s):return s.get("passed",false)) and rig.health>=70. and (not urgent or run_time<=110.) and (route.get("kind")!="timed" or run_time<float(route.get("limit",220))*.85):rating=3
  var award=0
+ var career_award=0
  if ridge_mode:
   award=maxi(0,(bank if bank>=0 else rig.remaining()*750+landing_points-40*recoveries)) if won else 0
   if not paid:
-   var record=Data.save.ridgeRecords34.get(str(ridge_load),{"score":0,"runs":0})
-   record.score=maxi(int(record.score),award);record.distance=maxf(float(record.get("distance",0)),maxf(0.,rig.position.x-6.)*3.);record.runs=int(record.runs)+1;Data.save.ridgeRecords34[str(ridge_load)]=record;Data.save.ridgeNative34={}
+   var records=Data.save["ridgeRecords34" if run_rules=="godot34" else "ridgeRecords35"]
+   var record=records.get(str(ridge_load),{"score":0,"runs":0})
+   record.score=maxi(int(record.score),award);record.distance=maxf(float(record.get("distance",0)),maxf(0.,rig.position.x-6.)*3.);record.runs=int(record.runs)+1;records[str(ridge_load)]=record;Data.save.ridgeNative34={}
  else:
   var ratio=clampf((rig.fluid+delivered_litres)/maxf(1.,rig.fluid_start),0.,1.) if rig.cargo_type=="liquid" else float(rig.remaining())/maxi(1,rig.cargo.size())
   award=maxi(0,coins+(int(round(float(route.reward)*ratio*(rig.integrity/100. if route.get("kind")=="careful" else 1.))) if won else 0)-penalty)
@@ -700,10 +746,13 @@ func _settle(won: bool,reason: String,bank: int):
     if selected==3:Data.save.villageWater=true
     if selected==4:Data.save.villageRescue=true
     var stat=Data.save.stats[selected];stat.wins=int(stat.get("wins",0))+1;stat.stars=maxi(int(stat.get("stars",0)),rating)
-    var native=stat.get("native34",{});native.wins=int(native.get("wins",0))+1;native.stars=maxi(int(native.get("stars",0)),rating)
+    var native=stat.get(_record_key(),{});native.wins=int(native.get("wins",0))+1;native.stars=maxi(int(native.get("stars",0)),rating)
     if float(native.get("time",100000.))>run_time:
      native.time=run_time;native.ghost={"signature":_signature(),"points":trace.duplicate(true),"duration":run_time}
-    stat.native34=native
+    stat[_record_key()]=native
+    var clean=rig.remaining()==rig.cargo.size() and rig.integrity>=95. and rig.health>=90. and (rig.cargo_type!="liquid" or (not rig.leak and rig.fluid+delivered_litres>=rig.fluid_start-.5))
+    Career35.record_vehicle(Data.save,rig.spec.id,clean,selected)
+    career_award=int(Career35.settle(Data.save,Data.catalog).amount)
  if not paid:
   Data.save.settledNative34.append(run_id)
   if Data.save.settledNative34.size()>128:Data.save.settledNative34.pop_front()
@@ -713,13 +762,15 @@ func _settle(won: bool,reason: String,bank: int):
  if won and not ridge_mode:
   actions.push_front({"text":"Следующий заказ","call":func():
    var at=Data.catalog.sequence.find(selected);selected=int(Data.catalog.sequence[mini(at+1,Data.catalog.sequence.size()-1)]);Data.save.selected=selected;Data.persist();begin_run()})
- _dialog("ГРУЗ ПРИНЯТ" if won else "ПОПРОБУЕМ СНОВА",reason+"\n\n"+str(award)+(" очков" if ridge_mode else " монет")+"  ·  "+str(int(run_time))+" с"+("  ·  "+"★".repeat(rating) if won else "")+"\nКузов "+str(int(rig.health))+"% · груз "+str(int(rig.integrity))+"%",actions)
+ _dialog("ГРУЗ ПРИНЯТ" if won else "ПОПРОБУЕМ СНОВА",reason+("\nПремии карьеры +"+str(career_award) if career_award>0 else "")+"\n\n"+str(award)+(" очков" if ridge_mode else " монет")+"  ·  "+str(int(run_time))+" с"+("  ·  "+"★".repeat(rating) if won else "")+"\nКузов "+str(int(rig.health))+"% · груз "+str(int(rig.integrity))+"%",actions)
+func _record_key() -> String:
+ return "native34" if run_rules=="godot34" else "native35"
 func _signature() -> String:
- return JSON.stringify([Data.RULES,-1 if ridge_mode else selected,branch,rig.spec.id,rig.levels,rig.setup,[rig.kit.get("tires"),rig.kit.get("suspension"),rig.kit.get("utility")]])
+ return JSON.stringify([run_rules,-1 if ridge_mode else selected,branch,rig.spec.id,rig.levels,rig.setup,[rig.kit.get("tires"),rig.kit.get("suspension"),rig.kit.get("utility")]])
 func _load_ghost():
  if ghost_rig!=null:ghost_rig.queue_free();ghost_rig=null
  if ridge_mode:return
- var stored=Data.save.stats[selected].get("native34",{}).get("ghost",{})
+ var stored=Data.save.stats[selected].get(_record_key(),{}).get("ghost",{})
  if stored.get("signature","")!=_signature() or stored.get("points",[]).size()<2:return
  ghost_data=stored
  ghost_rig=Rig.new();add_child(ghost_rig);ghost_rig.ghost=true;ghost_rig.configure(self,rig.spec,rig.kit,rig.levels,Color("9dd7dc"),rig.setup);ghost_rig.freeze=true;ghost_rig.collision_layer=0;ghost_rig.collision_mask=0;ghost_rig.modulate=Color(1,1,1,.28)

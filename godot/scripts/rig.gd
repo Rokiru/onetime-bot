@@ -2,6 +2,7 @@ class_name DustrivoRig
 extends RigidBody2D
 # Native rigid wheels, groove travel limits and damped springs. No pose playback drives the car.
 var game
+var rules := "godot34"
 var spec: Dictionary
 var kit: Dictionary
 var levels: Array
@@ -80,6 +81,9 @@ func configure(owner_game, definition: Dictionary, build: Dictionary, upgrade_le
  paint_color=color
  setup=mode
  mass=float(spec.get("mass",900))
+ if rules=="godot35":
+  center_of_mass_mode=RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM
+  center_of_mass=Vector2(.25,.15)
  can_sleep=false
  if kit.get("suspension")=="heavy": mass*=1.06; spring_scale*=1.16
  if kit.get("suspension")=="comfort": spring_scale*=.82

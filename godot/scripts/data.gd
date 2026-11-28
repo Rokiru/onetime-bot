@@ -7,8 +7,10 @@ var profile := "career"
 var profiles: Dictionary = {}
 var save: Dictionary
 var migrated := false
+var writer: Thread
+var save_error := false
 var transient := false # Developer benchmark only; no UI enables it.
-const RULES := "godot34"
+const RULES := "godot35"
 const FILE := "user://dustrivo-native.json"
 const PARTS := {
  "tires": [{"id":"stock","name":"Универсальные","price":0,"text":"Баланс для смешанной дороги"},{"id":"mud","name":"Грязевые","price":160,"text":"Сцепление +20%, скорость −8%, расход +10%"},{"id":"road","name":"Дорожные","price":130,"text":"Скорость +5%, расход −10%, сцепление −12%"}],
@@ -17,6 +19,7 @@ const PARTS := {
 }
 const PAINTS := ["#df8550","#599487","#b69864","#b35359","#558ea9","#63717e","#c8a44f","#bc6250","#9fc3c6","#899365","#e2d2ae","#ced9da"]
 func _ready():
+ process_mode=Node.PROCESS_MODE_ALWAYS
  catalog = JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog.json"))
  vehicles = catalog.vehicles
  roads = catalog.roads
@@ -35,10 +38,10 @@ func _ready():
   profiles[name] = normalize(profiles.get(name, {}), name)
  if not profiles.has(profile): profile = "career"
  save = profiles[profile]
- persist()
+ persist_async()
 func normalize(raw: Dictionary, which: String) -> Dictionary:
  var s = raw.duplicate(true)
- var defaults = {"wallet":18000 if which=="test" else 0,"owned":["rover"],"vehicle":"rover","levels":[0,0,0],"stats":[],"vehicleLevels":{},"builds31":{},"kitOwned31":{},"setups":{},"paints":{},"nativeRun34":{},"ridgeNative34":{},"ridgeRecords34":{},"settledNative34":[],"workshopPowered":false,"villageWater":false,"villageRescue":false,"selected":0,"sound":true,"haptics":true,"music":true,"volume":65,"tutorialDone":false,"deliveries":0,"earned":0,"best":0,"ridgeLoad25":1}
+ var defaults = {"wallet":18000 if which=="test" else 0,"owned":["rover"],"vehicle":"rover","levels":[0,0,0],"stats":[],"vehicleLevels":{},"builds31":{},"kitOwned31":{},"setups":{},"paints":{},"nativeRun34":{},"ridgeNative34":{},"ridgeRecords34":{},"ridgeRecords35":{},"career35Awards":[],"vehicleJobs35":{},"coach35":0,"settledNative34":[],"workshopPowered":false,"villageWater":false,"villageRescue":false,"selected":0,"sound":true,"haptics":true,"music":true,"volume":65,"tutorialDone":false,"deliveries":0,"earned":0,"best":0,"ridgeLoad25":1}
  for key in defaults:
   if not s.has(key): s[key] = defaults[key]
  if not s.stats is Array: s.stats = []
@@ -87,17 +90,31 @@ func import_backup_xml(contents: String) -> bool:
     var active=JSON.parse_string(value);profile=str(active.get("profile","career")) if active is Dictionary else value
    key=""
  return imported
+func _save_payload() -> Dictionary:
+ profiles[profile]=save if save!=null else profiles.get(profile,{})
+ return {"schema":34,"engine":RULES,"active":profile,"profiles":profiles.duplicate(true)}
+func _write_payload(payload: Dictionary) -> bool:
+ var f=FileAccess.open(FILE+".tmp",FileAccess.WRITE)
+ if f==null:return false
+ f.store_string(JSON.stringify(payload));f.flush();f.close()
+ if FileAccess.file_exists(FILE) and DirAccess.copy_absolute(FILE,FILE+".bak")!=OK:return false
+ return DirAccess.rename_absolute(FILE+".tmp",FILE)==OK
+func flush_writer():
+ if writer!=null:save_error=not bool(writer.wait_to_finish());writer=null
+func persist_async() -> bool:
+ if transient:return true
+ if writer!=null:
+  if writer.is_alive():return false
+  flush_writer()
+ var payload=_save_payload();writer=Thread.new()
+ if writer.start(_write_payload.bind(payload))!=OK:writer=null;save_error=true;return false
+ return true
 func persist() -> bool:
  if transient:return true
- profiles[profile] = save if save!=null else profiles.get(profile,{})
- var text=JSON.stringify({"schema":34,"engine":RULES,"active":profile,"profiles":profiles})
- var f=FileAccess.open(FILE+".tmp",FileAccess.WRITE)
- if f==null: return false
- f.store_string(text)
- f.flush()
- f.close()
- if FileAccess.file_exists(FILE): DirAccess.copy_absolute(FILE,FILE+".bak")
- return DirAccess.rename_absolute(FILE+".tmp",FILE)==OK
+ flush_writer();save_error=not _write_payload(_save_payload());return not save_error
+func _process(_delta):
+ if writer!=null and not writer.is_alive():flush_writer()
+func _exit_tree():flush_writer()
 func switch_profile():
  persist()
  profile="test" if profile=="career" else "career"

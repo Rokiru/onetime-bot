@@ -31,7 +31,7 @@ catalog=json.loads((project/'data/catalog.json').read_text())
 assert len(catalog['roads'])==72 and len(catalog['vehicles'])==16
 assert [r['id'] for r in catalog['roads']]==list(range(72))
 assert len({json.dumps(r['profile']) for r in catalog['roads']})==72,'Duplicate terrain profiles'
-unsigned=artifacts/'Dustrivo-0.34-unsigned.apk'
+unsigned=artifacts/'Dustrivo-0.35-unsigned.apk'
 preset=project/'export_presets.cfg';original=preset.read_text()
 local=original.replace('../.tools/godot-4.6.3-templates/',str(templates)+'/')
 try:
@@ -46,13 +46,13 @@ store=pathlib.Path(props['storeFile'])
 if not store.is_absolute():store=(ROOT/'app'/store).resolve()
 env['DUSTRIVO_STORE_PASSWORD']=props['storePassword'];env['DUSTRIVO_KEY_PASSWORD']=props['keyPassword']
 buildtools=TOOLS/'android-sdk/build-tools/35.0.0'
-aligned=artifacts/'Dustrivo-0.34-aligned.apk';apk=artifacts/'Dustrivo-0.34.apk'
+aligned=artifacts/'Dustrivo-0.35-aligned.apk';apk=artifacts/'Dustrivo-0.35.apk'
 subprocess.run([str(buildtools/'zipalign'),'-P','16','-f','4',str(unsigned),str(aligned)],env=env,check=True)
 subprocess.run([str(buildtools/'apksigner'),'sign','--ks',str(store),'--ks-key-alias',props['keyAlias'],'--ks-pass','env:DUSTRIVO_STORE_PASSWORD','--key-pass','env:DUSTRIVO_KEY_PASSWORD','--out',str(apk),str(aligned)],env=env,check=True)
 cert=subprocess.check_output([str(buildtools/'apksigner'),'verify','--print-certs',str(apk)],env=env,text=True)
 expected=(ROOT/'scripts/signing-certificate.sha256').read_text().strip();assert expected in cert,'0.33 signer mismatch'
 badging=subprocess.check_output([str(buildtools/'aapt'),'dump','badging',str(apk)],text=True)
-assert "name='ru.rokiru.cargo' versionCode='35' versionName='0.34'" in badging
+assert "name='ru.rokiru.cargo' versionCode='36' versionName='0.35'" in badging
 assert 'application-debuggable' not in badging and 'uses-permission' not in badging
 with zipfile.ZipFile(apk) as z:
     assert z.testzip() is None
@@ -61,6 +61,6 @@ with zipfile.ZipFile(apk) as z:
     assert not any(n.endswith(('.html','.js')) for n in names),'WebView/JS must not ship'
     assert not any('/tests/' in n for n in names),'Developer scripts must not ship'
     assert z.read('assets/data/catalog.json')==(project/'data/catalog.json').read_bytes()
-sha=hashlib.sha256(apk.read_bytes()).hexdigest();(artifacts/'Dustrivo-0.34.apk.sha256').write_text(sha+'  Dustrivo-0.34.apk\n')
-print('PASS native APK: Godot engine, code35/version0.34, 72 roads/16 cars, no JS/HTML, no permissions, same signer as0.33, ZIP/content verified.',flush=True)
+sha=hashlib.sha256(apk.read_bytes()).hexdigest();(artifacts/'Dustrivo-0.35.apk.sha256').write_text(sha+'  Dustrivo-0.35.apk\n')
+print('PASS native APK: Godot engine, code36/version0.35, 72 roads/16 cars, no JS/HTML, no permissions, same signer as0.33, ZIP/content verified.',flush=True)
 print('APK: '+str(apk),flush=True)
