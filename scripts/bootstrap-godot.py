@@ -45,4 +45,4 @@ def prepare(runtime_only=False):
 if __name__=='__main__':
     import sys
     binary,templates=prepare(runtime_only="--runtime-only" in sys.argv)
-    print('Verified Godot '+VERSION+' and Android templates ready.')
+    print('Verified Godot '+VERSION+(' runtime ready.' if '--runtime-only' in sys.argv else ' and Android templates ready.'))

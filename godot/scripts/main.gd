@@ -24,6 +24,7 @@ var tab := "Рейсы"
 var selected := 0
 var garage_car := "rover"
 var garage_tab := "Улучшения"
+var career_story_open=false
 var route_filter := -1
 var ridge_mode := false
 var ridge_load := 1
@@ -139,7 +140,7 @@ func _safe() -> Rect2:
  if OS.get_name()=="Android":
   var physical=DisplayServer.get_display_safe_area()
   var screen=DisplayServer.window_get_size()
-  if screen.x>0 and screen.y>0:
+  if screen.x>0 and screen.y>0 and physical.size.x>0 and physical.size.y>0:
    margin.x=maxf(24.,maxf(float(physical.position.x),float(screen.x-physical.end.x))*size.x/screen.x+8.)
    if physical.size.y>0:margin.y=maxf(16.,maxf(float(physical.position.y),float(screen.y-physical.end.y))*size.y/screen.y+8.)
  return Rect2(margin,Vector2(size.x-margin.x*2.,size.y-margin.y*2.))
@@ -277,7 +278,7 @@ func _garage(parent: Node):
    var cost=90+int(lev[i])*100
    list.add_child(_label(["Мотор · тяга","Подвеска · гашение ударов","Шины · сцепление"][i]+"  "+str(int(lev[i]))+" / 5",22))
    var b=_button("Улучшить · "+str(cost)+" ●",func():
-    if Data.save.wallet>=cost and lev[i]<5:Data.save.wallet-=cost;lev[i]+=1;Data.persist();_hub())
+    Data.upgrade(m.id,i);_hub())
    b.disabled=lev[i]>=5 or Data.save.wallet<cost;list.add_child(b)
   list.add_child(_label("Режим езды · бесплатно",21,GOLD))
   for id in ["standard","trail","economy"]:
@@ -288,7 +289,7 @@ func _garage(parent: Node):
    for part in Data.PARTS[slot]:
     var installed=Data.save.builds31[m.id][slot]==part.id
     var has=Data.save.kitOwned31[m.id][slot].has(part.id)
-    var b=_button(part.name+(" · установлено" if installed else " · бесплатно" if has else " · "+str(part.price)+" ●"),func():Data.install(slot,part.id);_hub(),installed)
+    var b=_button(part.name+(" · установлено" if installed else " · бесплатно" if has else " · "+str(part.price)+" ●"),func():Data.install(slot,part.id,m.id);_hub(),installed)
     b.disabled=installed or (not has and Data.save.wallet<int(part.price));list.add_child(b);list.add_child(_label(part.text,16,MUTED))
  else:
   list.add_child(_label("Окраска · бесплатно",24,GOLD))
@@ -307,16 +308,29 @@ func _career(parent: Node):
  for s in Data.save.stats:
   wins+=1 if int(s.get("wins",0))>0 else 0;stars+=int(s.get("stars",0))
  list.add_child(_label(str(wins)+" / 72 дороги · "+str(stars)+" / 216 звёзд · "+str(int(Data.save.deliveries))+" доставок",22,GOLD))
- for c in CHAPTERS:
-  var done=bool(Data.save.get(c.flag,false)) if c.has("flag") else int(Data.save.stats[int(c.id)].get("wins",0))>0
-  list.add_child(_button(("✓  " if done else "→  ")+c.title+" · "+Data.roads[int(c.id)].name,func():selected=int(c.id);ridge_mode=false;tab="Рейсы";_hub()))
- list.add_child(_label("ДАЛЬШЕ — ВЕСЬ КРАЙ",32,GOLD,display_font))
- list.add_child(_label("72 доставки. Знак мастера: все дороги региона и в среднем две звезды. Освоение машины: три разные дороги без потерь и сильных повреждений. Премии выдаются один раз.",18,MUTED))
+ var next_job=-1
+ for chapter in CHAPTERS:
+  var done=bool(Data.save.get(chapter.flag,false)) if chapter.has("flag") else int(Data.save.stats[int(chapter.id)].get("wins",0))>0
+  if not done and next_job<0:next_job=int(chapter.id)
+ if next_job<0:
+  for id in Data.catalog.sequence:
+   if int(Data.save.stats[int(id)].get("wins",0))==0:next_job=int(id);break
+ if next_job>=0:list.add_child(_button("ПРОДОЛЖИТЬ · "+Data.roads[next_job].name,func():selected=next_job;ridge_mode=false;tab="Рейсы";_hub(),true))
+ else:list.add_child(_label("Весь край на связи. Впереди — звёзды, знаки мастерства и другие машины.",20,GOLD))
+ var plan=_button("План восстановления ▴" if career_story_open else "План восстановления ▾",func():career_story_open=not career_story_open;_hub());plan.custom_minimum_size.y=48;list.add_child(plan)
+ if career_story_open:
+  for c in CHAPTERS:
+   var done=bool(Data.save.get(c.flag,false)) if c.has("flag") else int(Data.save.stats[int(c.id)].get("wins",0))>0
+   list.add_child(_button(("✓  " if done else "→  ")+c.title+" · "+Data.roads[int(c.id)].name,func():selected=int(c.id);ridge_mode=false;tab="Рейсы";_hub()))
+ list.add_child(_label("ВОСЕМЬ РЕГИОНОВ · 72 ДОРОГИ",28,GOLD,display_font))
+ list.add_child(_label("Знак мастера: все дороги региона и в среднем две звезды. Освоение машины: три разные бережные доставки. Премии выдаются один раз.",17,MUTED))
+ var regions_grid=GridContainer.new();regions_grid.columns=2;regions_grid.add_theme_constant_override("h_separation",12);regions_grid.add_theme_constant_override("v_separation",10);list.add_child(regions_grid)
  for region in Career35.regions(Data.save,Data.catalog):
-  var label=region.name+" · "+str(region.wins)+" / "+str(region.roads)+" дорог · "+str(region.stars)+" / "+str(int(region.roads)*3)+" ★"
+  var label=region.name+" · "+str(region.wins)+" / "+str(region.roads)+" · "+str(region.stars)+" ★"
   var next_id=int(region.next)
-  list.add_child(_button(label,func():
-   if next_id>=0:selected=next_id;ridge_mode=false;tab="Рейсы";_hub()))
+  var region_button=_button(label,func():
+   if next_id>=0:selected=next_id;ridge_mode=false;tab="Рейсы";_hub())
+  region_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;region_button.add_theme_font_size_override("font_size",17);regions_grid.add_child(region_button)
  var pending=Career35.available(Data.save,Data.catalog)
  if pending>0:list.add_child(_button("Забрать заслуженные премии · "+str(pending)+" ●",func():Career35.settle(Data.save,Data.catalog);Data.persist();_hub(),true))
  for goal in Career35.goals(Data.save,Data.catalog):
@@ -329,7 +343,10 @@ func _settings():
  var entries=[{"text":"Звук: "+("ВКЛ" if Data.save.sound else "ВЫКЛ"),"call":func():Data.save.sound=not Data.save.sound;Data.persist();_settings()}, {"text":"Музыка: "+("ВКЛ" if Data.save.music else "ВЫКЛ"),"call":func():Data.save.music=not Data.save.music;Data.persist();_settings()}, {"text":"Карьера / свободная езда","call":_switch_profile_request}, {"text":"Об игре и конфиденциальность","call":func():_about()}, {"text":"Назад","call":_close_dialog}]
  _dialog("Настройки", "Офлайн · без рекламы и покупок за реальные деньги. Профили хранятся отдельно.",entries)
 func _about():
- _dialog("Dustrivo 0.35 / Godot", "Sergey Kempinen\nПоддержка: arturovich2k19@gmail.com\n\nИгра не отправляет данные и не содержит рекламы или аналитики. Прогресс, настройки и записи движения хранятся только на устройстве. Для удаления: Настройки Android → Приложения → Dustrivo → Очистить данные. Это удалит оба профиля. Добровольное письмо в поддержку обрабатывается только для ответа и решения обращения; удаление переписки можно запросить по адресу выше.\n\nGodot — MIT; шрифты Open Sans — Apache 2.0, Oswald — SIL OFL. Полные лицензии включены в ресурсы.",[{"text":"Назад","call":_close_dialog}])
+ _dialog("Dustrivo 0.35 / Godot", "Sergey Kempinen\nПоддержка: arturovich2k19@gmail.com\n\nИгра не отправляет данные и не содержит рекламы или аналитики. Прогресс, настройки и записи движения хранятся только на устройстве. Для удаления: Настройки Android → Приложения → Dustrivo → Очистить данные. Это удалит оба профиля. Добровольное письмо в поддержку обрабатывается только для ответа и решения обращения; удаление переписки можно запросить по адресу выше.\n\nGodot — MIT; шрифты Open Sans — Apache 2.0, Oswald — SIL OFL. Полные лицензии доступны ниже.",[{"text":"Лицензии","call":func():_licenses()},{"text":"Назад","call":_close_dialog}])
+func _licenses():
+ var text=FileAccess.get_file_as_string("res://assets/LICENSE-Godot.txt")+"\n\n"+FileAccess.get_file_as_string("res://assets/OFL-Oswald.txt")+"\n\n"+FileAccess.get_file_as_string("res://assets/LICENSE-Apache-2.0.txt")
+ _dialog("Лицензии движка и шрифтов",text,[{"text":"Назад","call":func():_about()}])
 func _dialog(title: String,text: String,actions: Array):
  for child in ui.get_children():
   if child.name=="Modal":child.queue_free()
@@ -349,12 +366,21 @@ func _launch_request():
   if int(pending.get("id",-99))==id:begin_run(pending);return
   _dialog("Сменить заказ?","Сохранён другой незавершённый рейс. Начать выбранный заново?",[{"text":"Начать новый","call":_replace_run},{"text":"Оставить прежний","call":func():_hub()}]);return
  begin_run()
+func _retire_physics(node: Node):
+ if node is PhysicsBody2D:
+  node.collision_layer=0;node.collision_mask=0
+  if node is RigidBody2D:node.freeze=true
+ node.process_mode=Node.PROCESS_MODE_DISABLED
+ for child in node.get_children():_retire_physics(child)
 func _destroy_run():
+ # queue_free is deferred: old terrain/vehicles must stop colliding before a retry spawns.
+ if world!=null:_retire_physics(world)
  if rig!=null:
-  for box in rig.cargo:box.queue_free()
+  _retire_physics(rig)
+  for box in rig.cargo:_retire_physics(box);box.queue_free()
   for spring in rig.springs:spring.queue_free()
   rig.queue_free();rig=null
- if tow!=null:tow.queue_free();tow=null
+ if tow!=null:_retire_physics(tow);tow.queue_free();tow=null
  if tow_joint!=null:tow_joint.queue_free();tow_joint=null
  if ghost_rig!=null:ghost_rig.queue_free();ghost_rig=null
  if world!=null:world.queue_free();world=null
@@ -365,6 +391,7 @@ func begin_run(saved: Dictionary={}):
  get_tree().paused=false
  if DisplayServer.get_name()!="headless":Engine.max_fps=60
  _destroy_run();_clear_ui();ui.visible=false;hud.visible=true
+ PhysicsServer2D.space_set_param(get_world_2d().space,PhysicsServer2D.SPACE_PARAM_CONTACT_RECYCLE_RADIUS,.015 if run_rules=="godot35" else 1.)
  ridge_mode=int(saved.get("id",-1 if ridge_mode else selected))==-1
  selected=int(saved.get("id",selected)) if not ridge_mode else selected
  ridge_load=int(saved.get("load",ridge_load));branch=str(saved.get("branch","pending"))
@@ -405,7 +432,7 @@ func begin_run(saved: Dictionary={}):
  for i in range(mini(dynamic_planks.size(),saved.get("planks",[]).size())):
   var plank=dynamic_planks[i];var state=saved.planks[i];plank.position=Vector2(state.p[0],state.p[1]);plank.rotation=float(state.a);plank.linear_velocity=Vector2(state.v[0],state.v[1]);plank.angular_velocity=float(state.w)
  if not ridge_mode and selected==4:
-  tow=Rig.new();tow.name="TowVan";tow.process_mode=Node.PROCESS_MODE_PAUSABLE;add_child(tow);tow.configure(self,Data.vehicle("rivet"),Data.config("rivet",true),[0,0,0],Color("7a9495"),"standard");tow.mass=610.;tow.position=Vector2(-2,Data.height_at(route,-2)-(.67+tow.radius+.04));tow.health=68.;tow.passive=true;tow.braking=true;tow.create_wheels()
+  tow=Rig.new();tow.name="TowVan";tow.process_mode=Node.PROCESS_MODE_PAUSABLE;add_child(tow);tow.rules=run_rules;tow.configure(self,Data.vehicle("rivet"),Data.config("rivet",true),[0,0,0],Color("7a9495"),"standard");tow.mass=610.;tow.position=Vector2(-2,Data.height_at(route,-2)-(.67+tow.radius+.04));tow.health=68.;tow.passive=true;tow.braking=true;tow.create_wheels()
   if saved.has("tow"):tow.restore(saved.tow)
   if saved.get("attached",false):_attach_tow()
  camera.position=rig.position+Vector2(3,-1.5);camera.zoom=Vector2(40,40)
@@ -464,11 +491,13 @@ func _build_hud():
   if entry.rect==gas_rect:gas_panel=panel
   else:brake_panel=panel
   var text=_label(entry.text,23,PAPER,display_font);text.position=Vector2(20,15);text.size=entry.rect.size-Vector2(40,20);panel.add_child(text)
- gear_button=_button("4L" if rig.low else "4H",func():
-  if rig.grounded>0 and absf(rig.linear_velocity.x)<3.5:rig.low=not rig.low;gear_button.text="4L" if rig.low else "4H"
+ gear_button=_button(_gear_text(),func():
+  if rig.grounded>0 and absf(rig.linear_velocity.x)<3.5:rig.low=not rig.low;gear_button.text=_gear_text()
   else:message("Переключай на земле, на малой скорости"))
  gear_button.position=Vector2(size.x*.5-160,pedal_y+20);gear_button.size=Vector2(110,78);hud.add_child(gear_button)
  winch_button=_button("СЦЕПКА" if tow!=null else "ЛЕБЁДКА · "+str(winch_charges),func():_winch_action());winch_button.position=Vector2(size.x*.5-30,pedal_y+20);winch_button.size=Vector2(210,78);hud.add_child(winch_button)
+ for label in [hud_speed,hud_vitals,hud_objective]:
+  label.add_theme_color_override("font_outline_color",Color("152b35"));label.add_theme_constant_override("outline_size",3)
  _update_hud()
 func _input(event):
  if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:
@@ -490,7 +519,7 @@ func _input(event):
   if not event.pressed:gas_level=0.;brake_pressed=false
   elif gas_rect.has_point(event.position):gas_level=1.
   elif brake_rect.has_point(event.position):brake_pressed=true
- if event is InputEventKey and event.pressed and event.keycode==KEY_Q and rig.grounded and absf(rig.linear_velocity.x)<3.5:rig.low=not rig.low;gear_button.text="4L" if rig.low else "4H"
+ if event is InputEventKey and event.pressed and event.keycode==KEY_Q and rig.grounded and absf(rig.linear_velocity.x)<3.5:rig.low=not rig.low;gear_button.text=_gear_text()
  if event is InputEventKey and event.pressed and event.keycode==KEY_E:_winch_action()
 func _process(delta):
  if toast!=null:
@@ -536,7 +565,10 @@ func _physics_process(delta):
   rig.apply_central_force(direction.normalized()*rig.mass*20.-rig.linear_velocity*rig.mass*3.)
  if tow_joint!=null and tow!=null:
   var separation=rig.to_global(Vector2(-1.7,0)).distance_to(tow.to_global(Vector2(1.6,0)))
-  if separation>6.3:tow_joint.queue_free();tow_joint=null;message("Трос сцепки оборван — вернись и прицепи снова")
+  if separation>6.3:
+   tow_joint.queue_free();tow_joint=null
+   if run_rules=="godot35":tow.braking=true
+   message("Трос сцепки оборван — вернись и прицепи снова")
  var depth=water_depth(rig.position)
  var intake=1.5 if rig.spec.family=="mule" else 1.1 if rig.spec.family in ["timber","tanker"] else .85
  drowning=drowning+delta if depth>intake else maxf(0.,drowning-delta*2.)
@@ -665,7 +697,7 @@ func _winch_action():
 func _attach_tow():
  if tow_joint!=null:return
  tow.braking=false
- tow_joint=DampedSpringJoint2D.new();world.add_child(tow_joint);tow_joint.position=rig.to_global(Vector2(-1.7,0));tow_joint.rotation=PI/2.;tow_joint.length=4.4;tow_joint.rest_length=3.9;tow_joint.stiffness=1500.;tow_joint.damping=200.;tow_joint.node_a=tow_joint.get_path_to(rig);tow_joint.node_b=tow_joint.get_path_to(tow)
+ tow_joint=DampedSpringJoint2D.new();world.add_child(tow_joint);tow_joint.position=rig.to_global(Vector2(-1.7,0));tow_joint.rotation=PI/2.;tow_joint.length=4.4;tow_joint.rest_length=3.9;tow_joint.stiffness=2200. if run_rules=="godot35" else 1500.;tow_joint.damping=700. if run_rules=="godot35" else 200.;tow_joint.node_a=tow_joint.get_path_to(rig);tow_joint.node_b=tow_joint.get_path_to(tow)
 func _fork():
  _clear_inputs()
  mode="fork";checkpoint();rig.gas=0.;get_tree().paused=true
@@ -673,7 +705,7 @@ func _fork():
 func _choose_path(path: String):
  branch=path;route=Data.catalog.branches[path].duplicate(true)
  for child in world.get_children():
-  if child is DustrivoLandscape or child is StaticBody2D or child is PinJoint2D or dynamic_planks.has(child):child.queue_free()
+  if child is DustrivoLandscape or child is StaticBody2D or child is PinJoint2D or dynamic_planks.has(child):_retire_physics(child);child.queue_free()
  bridge_bodies=[];barrier_bodies=[];dynamic_planks=[];_build_road()
  _load_ghost()
  _clear_ui();ui.visible=false;mode="drive";get_tree().paused=false;_build_hud();checkpoint()
@@ -700,7 +732,9 @@ func pause_game():
  if mode!="drive":return
  checkpoint();mode="pause";rig.gas=0.;rig.braking=false;gas_level=0.;brake_pressed=false;touch_gas=-1;touch_brake=-1;get_tree().paused=true;_pause_overlay()
 func _pause_overlay():
- _dialog("Ошибка сохранения" if Data.save_error else "Рейс сохранён", "Освободи место на устройстве и повтори сохранение перед выходом." if Data.save_error else "Машина и груз ждут. Ничего не движется до продолжения.",[{"text":"Продолжить","call":func():resume_game()},{"text":"В диспетчерскую","call":func():checkpoint();_hub()},{"text":"Настройки","call":func():_settings()}])
+ _dialog("Ошибка сохранения" if Data.save_error else "Рейс сохранён", "Освободи место на устройстве и повтори сохранение перед выходом." if Data.save_error else "Машина и груз ждут. Ничего не движется до продолжения.",[{"text":"Продолжить","call":func():resume_game()},{"text":"Начать рейс заново","call":func():_restart_request()},{"text":"В диспетчерскую","call":func():checkpoint();_hub()},{"text":"Настройки","call":func():_settings()}])
+func _restart_request():
+ _dialog("Начать рейс заново?","Позиция машины, груз и собранные в этой попытке монеты будут заменены новым выездом. Покупки и завершённые доставки сохраняются.",[{"text":"Начать заново","call":_replace_run},{"text":"Оставить текущий рейс","call":_pause_overlay}])
 func resume_game():
  if DisplayServer.get_name()!="headless":Engine.max_fps=60
  _clear_ui();ui.visible=false;mode="drive";get_tree().paused=false;_build_hud()
@@ -741,7 +775,8 @@ func _settle(won: bool,reason: String,bank: int):
   if not paid:
    Data.save.wallet+=award;Data.save.earned+=award;Data.save.best=maxf(float(Data.save.best),maxf(0.,(rig.position.x-6.)*3.));Data.save.nativeRun34={}
    if won:
-    Data.save.deliveries+=1;Data.save.tutorialDone=true
+    Data.save.deliveries+=1
+    if int(Data.save.get("coach35",0))>=4:Data.save.tutorialDone=true
     if selected==0:Data.save.workshopPowered=true
     if selected==3:Data.save.villageWater=true
     if selected==4:Data.save.villageRescue=true
@@ -786,6 +821,9 @@ func _update_ghost():
  var a=points[low];var b=points[high];var t=clampf((run_time-float(a[0]))/maxf(.001,float(b[0])-float(a[0])),0.,1.)
  ghost_rig.position=Vector2(lerpf(a[1],b[1],t),lerpf(a[2],b[2],t));ghost_rig.rotation=lerp_angle(a[3],b[3],t);ghost_rig.queue_redraw()
 func _next_goal() -> Dictionary:
+ if tow!=null:
+  if tow_joint==null:return {"x":tow.position.x+7.2,"text":"Вернись к фургону · ПРИЦЕПИТЬ","hold":0.}
+  return {"x":float(route.length)+7.2,"text":"Останови обе машины · ОТЦЕПИТЬ","hold":0.}
  var goals=[]
  for s in stop_states:
   if not s.done:goals.append({"x":float(s.x),"text":str(s.get("name","Разгрузка")),"hold":float(s.elapsed)})
@@ -795,15 +833,24 @@ func _next_goal() -> Dictionary:
   if not s.done and (s.get("required",false) or rig.health<65. or rig.fuel<25.):goals.append({"x":float(s.x),"text":str(s.get("name","Мастерская")),"hold":float(s.elapsed)})
  goals.sort_custom(func(a,b):return float(a.x)<float(b.x))
  return goals[0] if not goals.is_empty() else {"x":float(route.length)+6.,"text":"Доставка на базу","hold":hold}
+func _gear_text() -> String:
+ return "4L\nТЯГА" if rig.low else "4H\nХОД"
 func _update_hud():
  if rig==null or hud_speed==null:return
+ if is_instance_valid(gear_button):gear_button.text=_gear_text()
  hud_speed.text=str(int(absf(rig.linear_velocity.x)*10.8))+"  км/ч"
  var cargo=str(int(rig.fluid))+" л" if rig.cargo_type=="liquid" else str(rig.remaining())+" / "+str(rig.cargo.size())
  hud_vitals.text="Бак "+str(int(rig.fuel))+"%  ·  кузов "+str(int(rig.health))+"%  ·  груз "+cargo+"  ·  "+str(int(maxf(0.,rig.position.x-6.)*3.))+" м"
  var goal=_next_goal();var distance=float(goal.x)-rig.position.x
  hud_objective.text=("← НАЗАД · " if distance< -3. else "")+str(goal.text)+"\n"+("Держи тормоз" if absf(distance)<3. else str(int(absf(distance)*3.))+" м")
  if ridge_mode and camp<3:hud_objective.text="Привал "+str(camp+1)+" / 3 · "+str(maxi(0,int((float(route.camps[camp].x)-rig.position.x)*3.)))+" м"
- if route.get("gap") is Dictionary and rig.position.x>float(route.gap.from)-18. and rig.position.x<float(route.gap.to):hud_objective.text="РАЗРЫВ ДОРОГИ · НУЖЕН РАЗГОН\nВ полёте выровняй нос педалями"
+ if route.get("gap") is Dictionary and rig.position.x>float(route.gap.from)-18. and rig.position.x<float(route.gap.to):hud_objective.text="ПЕРЕД РАЗРЫВОМ НУЖНА 4H\nНа ровной полке сбавь ход и переключись" if rig.low else "РАЗРЫВ ДОРОГИ · НУЖЕН РАЗГОН\nВ полёте выровняй нос педалями"
+ if not ridge_mode and absf(distance)>10. and rig.gas>.8 and absf(rig.linear_velocity.x)<.35 and rig.grounded>0 and run_time>8.:
+  hud_objective.text="ВКЛЮЧИ 4L\nНа земле и малой скорости" if not rig.low else "МАЛО ТЯГИ ИЛИ ЗАЦЕПА\nЛебёдка · оснастка для нового рейса"
+ if not ridge_mode and rig.grounded>0 and rig.gas>.3:
+  var ground_angle=atan((Data.height_at(route,rig.position.x+1.2)-Data.height_at(route,rig.position.x-1.2))/2.4)
+  var on_gap=route.get("gap") is Dictionary and rig.position.x>float(route.gap.from)-2. and rig.position.x<float(route.gap.to)+2.
+  if not on_gap and wrapf(rig.rotation,-PI,PI)-ground_angle<-.4:hud_objective.text="ОТПУСТИ ГАЗ\nСначала опусти передние колёса"
  if tow!=null:winch_button.text="ОТЦЕПИТЬ" if tow_joint!=null else "ПРИЦЕПИТЬ"
 func impact(_damage: float):
  if mode=="drive":audio.event("impact")

@@ -31,7 +31,8 @@ func _process(_delta):
   for tire in game.rig.wheel_bodies:rpm+=absf(tire.angular_velocity)
   rpm/=maxi(1,game.rig.wheel_bodies.size())
   var diesel=game.rig.spec.family in ["timber","tanker","mule"]
-  motor.pitch_scale=clampf((.67 if diesel else .84)+rpm*.043+game.rig.gas*.14,.60,2.3)
+  var target_pitch=clampf((.67 if diesel else .95 if game.rig.spec.family=="scrambler" else .84)+rpm*.043*(1.7 if game.rig.low else 1.)+game.rig.gas*.14,.60,2.3)
+  motor.pitch_scale=lerpf(motor.pitch_scale,target_pitch,1.-exp(-_delta*12.))
   var surface=Data.surface(game.route,game.rig.position.x)
   road.pitch_scale=1.55 if game.water_depth(game.rig.position)>.1 else .65 if surface.type=="mud" else 1.
  motor.volume_db=linear_to_db(maxf(.0001,gain*(.11+game.rig.gas*.16))) if active and game.rig.fuel>0. else -80.

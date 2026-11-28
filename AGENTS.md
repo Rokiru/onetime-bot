@@ -1,10 +1,12 @@
 # 0.35 development branch
 
-Current work is on `release/0.35`; preserve it. New runs use `godot35`, explicit chassis centre of mass and separate `native35` / `ridgeRecords35`; suspended `godot34` keeps its old mass model and records. Current native startup is `godot/boot.tscn`. `career35.gd` owns once-only company/region bonuses and mastery through three different careful roads per car. Keep currency payouts idempotent and numeric JSON road IDs type-safe. Touch throttle is binary press/release, independent of finger height. Cached background and viewport rendering target 720p. Periodic persistence uses a detached data snapshot in a worker; explicit saves join it first.
+Current work is on `release/0.35`; preserve it. New runs use `godot35`, explicit chassis centre of mass, scale-correct contact cache and damped tow coupling and separate `native35` / `ridgeRecords35`; suspended `godot34` keeps its old mass model and records. Current native startup is `godot/boot.tscn`. `career35.gd` owns once-only company/region bonuses and mastery through three different careful roads per car. Keep currency payouts idempotent and numeric JSON road IDs type-safe. Touch throttle is binary press/release, independent of finger height. Cached background and viewport rendering target 720p. Periodic persistence uses a detached data snapshot in a worker; explicit saves join it first.
+
+The garage purchase API must use the previewed car ID, not silently the active car. Retire old physics bodies before deferred deletion when restarting/restoring or changing generator branches. `bash scripts/build-apk.sh --unsigned` prepares a deliberately non-installable package without creating a signer; normal build still requires the retained key.
 
 Additional checks: `tests/release35.gd`, `tests/boot35.gd`. Existing 0.34 signing key is still missing; do not generate a replacement without the user's explicit answer. No installable 0.35 release has been delivered from this checkout yet.
 
-# Current native game: 0.34 / code35
+# Last published native game: 0.34 / code35
 
 The user explicitly requested a full Godot migration after 0.33. The Android delivery now uses `godot/` (Godot 4.6.3, GDScript, Compatibility renderer); no WebView or JavaScript ships in that APK. Legacy Java/Canvas sources and their historical invariants below are retained for preservation and reference.
 

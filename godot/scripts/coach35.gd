@@ -31,4 +31,5 @@ func observe(game,delta: float,gas: float,brake: bool):
  var slope=(data.height_at(game.route,x+5.)-data.height_at(game.route,x+2.))/3.
  if dx<10. and dx>2.:game.message("Приёмка близко: сбавь ход заранее, в зоне держи тормоз.",4.)
  elif slope<-.20 and not game.rig.low and speed<3.5:game.message("Подъём впереди: на земле и малой скорости включи 4L.",4.)
+ elif absf(slope)<.06 and game.rig.low and speed<3.5 and dx>15.:game.message("Ровная дорога: сбавь ход и включи 4H — она быстрее. 4L оставь для тяги.",4.)
  elif slope>.15 and gas>.3:game.message("Спуск впереди: отпусти газ до перегиба, береги груз.",4.)

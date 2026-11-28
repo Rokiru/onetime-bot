@@ -152,8 +152,14 @@ func buy_car(id: String) -> bool:
  save.vehicle=id
  persist()
  return true
-func install(slot: String, id: String) -> bool:
- var car=save.vehicle
+func upgrade(id: String,index: int) -> bool:
+ if not save.owned.has(id) or index<0 or index>=3:return false
+ var lev=levels(id);var level=int(lev[index]);var cost=90+level*100
+ if level>=5 or int(save.wallet)<cost:return false
+ save.wallet=int(save.wallet)-cost;lev[index]=level+1;persist();return true
+func install(slot: String, id: String, car_id: String="") -> bool:
+ var car=save.vehicle if car_id=="" else car_id
+ if not save.owned.has(car) or not PARTS.has(slot):return false
  for part in PARTS[slot]:
   if part.id!=id: continue
   if not save.kitOwned31[car][slot].has(id):
