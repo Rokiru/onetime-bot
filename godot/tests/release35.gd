@@ -47,6 +47,14 @@ func run():
  if data.profile!="test":data.switch_profile()
  data.save.vehicle="rover";data.save.tutorialDone=true;data.save.sound=false;data.save.music=false
  game.selected=0;game.begin_run()
+ check(game._can_recover(),"A new trip has a safe return point before the first hazard")
+ var wallet_before=data.save.wallet;var attempt=game.run_id
+ game.pause_game()
+ check(not game.hud.visible and game.ui.visible,"A modal pause hides driving controls instead of drawing competing interfaces")
+ game._settings();game._settings()
+ check(game.ui.get_node_or_null("Modal")!=null,"Replacing a modal keeps a stable close target for Android Back")
+ game._recover()
+ check(game.recoveries==1 and game.penalty==40 and game.run_id==attempt and data.save.wallet==wallet_before,"Manual evacuation keeps the attempt and wallet, charges its declared result penalty")
  check(is_equal_approx(PhysicsServer2D.space_get_param(game.get_world_2d().space,PhysicsServer2D.SPACE_PARAM_CONTACT_RECYCLE_RADIUS),.015),"New contact cache matches metre-scale wheels")
  check(game.rig.center_of_mass_mode==RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM,"New runs use the chassis mass distribution")
  for f in [.05,.5,.95]:
@@ -62,6 +70,7 @@ func run():
  var old=game._snapshot();old.rules="godot34";game.begin_run(old)
  check(retired.collision_layer==0 and retired.freeze,"Retried vehicle stops interacting before deferred deletion")
  check(is_equal_approx(PhysicsServer2D.space_get_param(game.get_world_2d().space,PhysicsServer2D.SPACE_PARAM_CONTACT_RECYCLE_RADIUS),1.),"Old trip retains original contact cache")
+ check(not game._can_recover(),"A return point from another physics marker is rejected")
  check(game.rig.center_of_mass_mode==RigidBody2D.CENTER_OF_MASS_MODE_AUTO and game._snapshot().rules=="godot34","Old native trip retains automatic mass distribution and rule marker")
  game.resume_game()
  for n in range(8):await physics_frame

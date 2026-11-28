@@ -1,10 +1,10 @@
-# 0.35 development branch
+# Current 0.35 / code36
 
-Current work is on `release/0.35`; preserve it. New runs use `godot35`, explicit chassis centre of mass, scale-correct contact cache and damped tow coupling and separate `native35` / `ridgeRecords35`; suspended `godot34` keeps its old mass model and records. Current native startup is `godot/boot.tscn`. `career35.gd` owns once-only company/region bonuses and mastery through three different careful roads per car. Keep currency payouts idempotent and numeric JSON road IDs type-safe. Touch throttle is binary press/release, independent of finger height. Cached background and viewport rendering target 720p. Periodic persistence uses a detached data snapshot in a worker; explicit saves join it first.
+0.35 is signed and delivered for owner evaluation. Preserve its Git history and Release identity. New runs use `godot35`, explicit chassis centre of mass, scale-correct contact cache and damped tow coupling and separate `native35` / `ridgeRecords35`; suspended `godot34` keeps its old mass model and records. Current native startup is `godot/boot.tscn`. `career35.gd` owns once-only company/region bonuses and mastery through three different careful roads per car. Keep currency payouts idempotent and numeric JSON road IDs type-safe. Touch throttle is binary press/release, independent of finger height. Cached background and viewport rendering target 720p. Periodic persistence uses a detached data snapshot in a worker; explicit saves join it first.
 
 The garage purchase API must use the previewed car ID, not silently the active car. Retire old physics bodies before deferred deletion when restarting/restoring or changing generator branches. `bash scripts/build-apk.sh --unsigned` prepares a deliberately non-installable package without creating a signer; normal build still requires the retained key.
 
-Additional checks: `tests/release35.gd`, `tests/boot35.gd`. Existing 0.34 signing key is still missing; do not generate a replacement without the user's explicit answer. No installable 0.35 release has been delivered from this checkout yet.
+Additional checks: `tests/release35.gd`, `tests/boot35.gd`. The earlier 0.33/0.34 key was lost. Following the user's explicit earlier instruction to create a new key and their request to redo the project after the loss, a new permanent 0.35 key was generated with an explicit compatibility warning. It is ignored under `.tools/dustrivo-signing/`, with a private ZIP outside Git. Preserve this identity for future releases; never silently rotate it again. The public fingerprint is pinned in `scripts/signing-certificate.sha256`. 0.35 cannot update 0.33/0.34 in place; uninstalling old versions deletes their data.
 
 # Last published native game: 0.34 / code35
 

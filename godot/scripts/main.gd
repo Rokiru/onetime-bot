@@ -348,15 +348,16 @@ func _licenses():
  var text=FileAccess.get_file_as_string("res://assets/LICENSE-Godot.txt")+"\n\n"+FileAccess.get_file_as_string("res://assets/OFL-Oswald.txt")+"\n\n"+FileAccess.get_file_as_string("res://assets/LICENSE-Apache-2.0.txt")
  _dialog("Лицензии движка и шрифтов",text,[{"text":"Назад","call":func():_about()}])
 func _dialog(title: String,text: String,actions: Array):
+ hud.visible=false;toast_until=0.;toast.visible=false
  for child in ui.get_children():
-  if child.name=="Modal":child.queue_free()
+  if child.name=="Modal":ui.remove_child(child);child.queue_free()
  var modal=PanelContainer.new();modal.name="Modal";modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);modal.add_theme_stylebox_override("panel",_style(Color(.04,.08,.12,.96)));ui.add_child(modal);ui.visible=true
  var margin=MarginContainer.new();var safe=_safe();margin.add_theme_constant_override("margin_left",int(safe.position.x+40));margin.add_theme_constant_override("margin_right",int(safe.position.x+40));margin.add_theme_constant_override("margin_top",32);margin.add_theme_constant_override("margin_bottom",24);modal.add_child(margin)
  var column=_column(margin);column.add_child(_label(title.to_upper(),38,GOLD,display_font))
  var scroll=_scroll(column);var text_box=_column(scroll);text_box.size_flags_horizontal=Control.SIZE_EXPAND_FILL;text_box.add_child(_label(text,21))
  var buttons=HBoxContainer.new();buttons.add_theme_constant_override("separation",12);column.add_child(buttons)
  if actions.size()>3:
-  var button_scroll=ScrollContainer.new();button_scroll.custom_minimum_size.y=90;column.remove_child(buttons);buttons.queue_free();column.add_child(button_scroll);scroll.size_flags_vertical=0;button_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;button_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;button_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO;buttons=VBoxContainer.new();buttons.size_flags_horizontal=Control.SIZE_EXPAND_FILL;buttons.add_theme_constant_override("separation",10);button_scroll.add_child(buttons)
+  var button_scroll=ScrollContainer.new();button_scroll.custom_minimum_size.y=90;column.remove_child(buttons);buttons.queue_free();column.add_child(button_scroll);scroll.size_flags_vertical=0;scroll.custom_minimum_size.y=72;button_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;button_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;button_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO;buttons=VBoxContainer.new();buttons.size_flags_horizontal=Control.SIZE_EXPAND_FILL;buttons.add_theme_constant_override("separation",10);button_scroll.add_child(buttons)
  for i in range(actions.size()):
   var entry=actions[i];var b=_button(entry.text,entry.call,i==0);b.size_flags_horizontal=Control.SIZE_EXPAND_FILL;buttons.add_child(b)
 func _launch_request():
@@ -445,7 +446,11 @@ func begin_run(saved: Dictionary={}):
   if saved.get("phase","")=="camp":_camp_offer()
   elif saved.get("phase","")=="fork":_fork()
   else:pause_game()
- else:checkpoint()
+ else:
+  var initial_safe=_snapshot()
+  if ridge_mode:Data.save.rescueRidge34=initial_safe
+  else:Data.save.rescueStory34=initial_safe
+  checkpoint()
 func _states(source: Array) -> Array:
  var result=[]
  for entry in source:var s=entry.duplicate(true);s.done=false;s.elapsed=0.;result.append(s)
@@ -732,7 +737,9 @@ func pause_game():
  if mode!="drive":return
  checkpoint();mode="pause";rig.gas=0.;rig.braking=false;gas_level=0.;brake_pressed=false;touch_gas=-1;touch_brake=-1;get_tree().paused=true;_pause_overlay()
 func _pause_overlay():
- _dialog("Ошибка сохранения" if Data.save_error else "Рейс сохранён", "Освободи место на устройстве и повтори сохранение перед выходом." if Data.save_error else "Машина и груз ждут. Ничего не движется до продолжения.",[{"text":"Продолжить","call":func():resume_game()},{"text":"Начать рейс заново","call":func():_restart_request()},{"text":"В диспетчерскую","call":func():checkpoint();_hub()},{"text":"Настройки","call":func():_settings()}])
+ var actions=[{"text":"Продолжить","call":func():resume_game()},{"text":"Начать рейс заново","call":func():_restart_request()},{"text":"В диспетчерскую","call":func():checkpoint();_hub()},{"text":"Настройки","call":func():_settings()}]
+ if _can_recover():actions.insert(1,{"text":"Эвакуация · −40 при расчёте · +5 с","call":func():_recover()})
+ _dialog("Ошибка сохранения" if Data.save_error else "Рейс сохранён", "Освободи место на устройстве и повтори сохранение перед выходом." if Data.save_error else "Машина и груз ждут. Если застрял — доступны два возврата к безопасному месту.",actions)
 func _restart_request():
  _dialog("Начать рейс заново?","Позиция машины, груз и собранные в этой попытке монеты будут заменены новым выездом. Покупки и завершённые доставки сохраняются.",[{"text":"Начать заново","call":_replace_run},{"text":"Оставить текущий рейс","call":_pause_overlay}])
 func resume_game():
@@ -740,7 +747,7 @@ func resume_game():
  _clear_ui();ui.visible=false;mode="drive";get_tree().paused=false;_build_hud()
 func _can_recover() -> bool:
  var s=Data.save.get("rescueRidge34" if ridge_mode else "rescueStory34",{})
- return recoveries<2 and s is Dictionary and s.get("run_id","")==run_id
+ return recoveries<2 and s is Dictionary and s.get("run_id","")==run_id and s.get("rules",run_rules)==run_rules
 func _recover():
  var s=Data.save.get("rescueRidge34" if ridge_mode else "rescueStory34",{}).duplicate(true)
  s.recoveries=recoveries+1;s.penalty=penalty+40;s.time=run_time+5.
@@ -850,7 +857,7 @@ func _update_hud():
  if not ridge_mode and rig.grounded>0 and rig.gas>.3:
   var ground_angle=atan((Data.height_at(route,rig.position.x+1.2)-Data.height_at(route,rig.position.x-1.2))/2.4)
   var on_gap=route.get("gap") is Dictionary and rig.position.x>float(route.gap.from)-2. and rig.position.x<float(route.gap.to)+2.
-  if not on_gap and wrapf(rig.rotation,-PI,PI)-ground_angle<-.4:hud_objective.text="ОТПУСТИ ГАЗ\nСначала опусти передние колёса"
+  if not on_gap and wrapf(rig.rotation,-PI,PI)-ground_angle<-.4:hud_objective.text="ОТПУСТИ ГАЗ\nТормоз поможет опустить нос"
  if tow!=null:winch_button.text="ОТЦЕПИТЬ" if tow_joint!=null else "ПРИЦЕПИТЬ"
 func impact(_damage: float):
  if mode=="drive":audio.event("impact")

@@ -29,6 +29,14 @@ func run():
  var touch=InputEventScreenTouch.new();touch.pressed=true;touch.index=0;touch.position=game.gas_rect.position+Vector2(100,95);game._input(touch)
  for n in range(180):await physics_frame
  await shot("/workspace/onetime-bot/artifacts/driving35.png")
- touch.pressed=false;game._input(touch)
+ touch.pressed=false;game._input(touch);game.pause_game()
+ for n in range(6):await process_frame
+ await shot("/workspace/onetime-bot/artifacts/pause35.png")
+ game.selected=49;data.save.vehicle="delta";game.begin_run();game.gas_level=.65
+ for n in range(200):await physics_frame
+ await shot("/workspace/onetime-bot/artifacts/liquid35.png")
+ game.selected=58;data.save.vehicle="taiga";game.begin_run();game.gas_level=.65
+ for n in range(200):await physics_frame
+ await shot("/workspace/onetime-bot/artifacts/logs35.png")
  print("PASS capture35: animated launch, hub, garage, company career, physical bottom-edge touch drive")
  quit()

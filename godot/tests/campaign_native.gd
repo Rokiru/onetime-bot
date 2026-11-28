@@ -23,7 +23,7 @@ func controls():
  var jumping=gap is Dictionary and x>float(gap.from)-18. and x<float(gap.to)+3.
  var ground_angle=atan((root.get_node("Data").height_at(game.route,x+1.2)-root.get_node("Data").height_at(game.route,x-1.2))/2.4)
  if s.grounded>0 and not jumping and angle-ground_angle<-.4:
-  game.gas_level=0.;game.brake_pressed=false;return
+  game.gas_level=0.;game.brake_pressed=absf(v)<.4;return
  var clearance=root.get_node("Data").height_at(game.route,x)-s.position.y
  if s.grounded==0 and clearance>2.1 and absf(s.linear_velocity.y)>.8:
   game.gas_level=1. if angle>.10 else 0.

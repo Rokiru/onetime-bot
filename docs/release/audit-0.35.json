@@ -1,0 +1,4350 @@
+{
+  "version": "0.35-development",
+  "date": "2026-11-28",
+  "engine": "Godot 4.6.3 Linux; these are not phone measurements",
+  "signing": "New permanent 0.35 Release identity; incompatible with 0.33/0.34",
+  "stages": {
+    "baseline35": {
+      "completed": 3,
+      "won": 0,
+      "rows": [
+        {
+          "angle": 3.00556564331055,
+          "braking": false,
+          "car": "rover",
+          "cargo": 1,
+          "fuel": 97.105116081301,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 98.0,
+          "id": 0,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 32.7999999999994,
+          "velocity": [
+            0.0328749231994152,
+            0.00616352446377277
+          ],
+          "x": 62.8952484130859,
+          "y": -5.30622816085815
+        },
+        {
+          "angle": -1.57713973522186,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 4,
+          "fuel": 67.0503619237074,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 1,
+          "integrity": 99.6821104288101,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            0.000415152171626687,
+            -4.19264724769164e-05
+          ],
+          "x": 67.7772064208984,
+          "y": -7.38321542739868
+        },
+        {
+          "angle": -1.57704401016235,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 67.7701524825363,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 5,
+          "integrity": 98.9459167718887,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            0.0116742290556431,
+            0.000571927987039089
+          ],
+          "x": 56.2219047546387,
+          "y": -3.14822483062744
+        }
+      ]
+    },
+    "starter35": {
+      "completed": 2,
+      "won": 1,
+      "rows": [
+        {
+          "angle": -0.0102857016026974,
+          "braking": false,
+          "car": "rover",
+          "cargo": 1,
+          "fuel": 95.3602536419527,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 0,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 95.5499999999959,
+          "velocity": [
+            0.000398837612010539,
+            -0.00387941510416567
+          ],
+          "x": 244.285491943359,
+          "y": -1.29790699481964
+        },
+        {
+          "angle": -0.712943375110626,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 70.3064545055667,
+          "gas": 1.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 1,
+          "integrity": 92.4173140525818,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            -0.926673710346222,
+            0.651481986045837
+          ],
+          "x": 59.6429214477539,
+          "y": -4.1871166229248
+        }
+      ]
+    },
+    "prepared35": {
+      "completed": 1,
+      "won": 1,
+      "rows": [
+        {
+          "angle": 0.0248761400580406,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 4,
+          "fuel": 98.4047429643084,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 1,
+          "integrity": 87.8257927894592,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 79.6499999999968,
+          "velocity": [
+            0.000845570815727115,
+            -0.00630194926634431
+          ],
+          "x": 208.260177612305,
+          "y": -11.1198348999023
+        }
+      ]
+    },
+    "campaign35": {
+      "completed": 72,
+      "won": 38,
+      "rows": [
+        {
+          "angle": -0.0106391934677958,
+          "braking": false,
+          "car": "rover",
+          "cargo": 1,
+          "fuel": 95.3077724323336,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 0,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 94.8166666666626,
+          "velocity": [
+            0.00391741003841162,
+            -0.00271900347433984
+          ],
+          "x": 244.39421081543,
+          "y": -1.31415390968323
+        },
+        {
+          "angle": 0.0256870314478874,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 4,
+          "fuel": 98.4239494736447,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 1,
+          "integrity": 94.0249531269073,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 79.3333333333301,
+          "velocity": [
+            0.000129428473883308,
+            -0.00609758729115129
+          ],
+          "x": 208.285614013672,
+          "y": -11.1217908859253
+        },
+        {
+          "angle": 0.0272585060447454,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 4,
+          "fuel": 98.7160226166178,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 2,
+          "integrity": 97.9185240268707,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 81.03333333333,
+          "velocity": [
+            0.000804216717369854,
+            -0.00624277116730809
+          ],
+          "x": 209.318237304688,
+          "y": 0.662907779216766
+        },
+        {
+          "angle": 0.0564754717051983,
+          "braking": false,
+          "car": "rover",
+          "cargo": 2,
+          "fuel": 96.2803459061972,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 98.2116279602051,
+          "id": 3,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "cargoIndex": 0.0,
+              "done": true,
+              "duration": 3.0,
+              "elapsed": 3.01666666666666,
+              "name": "УСТАНОВКА НАСОСА",
+              "x": 136.0
+            }
+          ],
+          "time": 104.766666666662,
+          "velocity": [
+            -0.067797563970089,
+            -0.00288975751027465
+          ],
+          "x": 204.257415771484,
+          "y": -1.3923317193985
+        },
+        {
+          "angle": 0.0497731529176235,
+          "braking": true,
+          "car": "rover",
+          "cargo": 1,
+          "fuel": 93.2026700508151,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 4,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            0.000285515241557732,
+            -0.000357836892362684
+          ],
+          "x": 194.166702270508,
+          "y": -1.41263508796692
+        },
+        {
+          "angle": 0.0309070628136396,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.482607156959,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 5,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 77.5666666666636,
+          "velocity": [
+            0.000641358317807317,
+            -0.00593292666599154
+          ],
+          "x": 162.325881958008,
+          "y": -0.23247367143631
+        },
+        {
+          "angle": 0.0366602875292301,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 3,
+          "fuel": 98.5434300483881,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 6,
+          "integrity": 98.3064274787903,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 77.4499999999969,
+          "velocity": [
+            -0.0014669569209218,
+            -0.00656913500279188
+          ],
+          "x": 199.292190551758,
+          "y": 3.71472787857056
+        },
+        {
+          "angle": -0.227083757519722,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 70.227470790989,
+          "gas": 0.900000071550323,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 7,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ДЕЖУРНЫЙ СКЛАД",
+              "x": 23.0
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            -1.33385231038119e-06,
+            1.77212666585547e-06
+          ],
+          "x": 31.6177654266357,
+          "y": -0.650798082351685
+        },
+        {
+          "angle": 0.0457138605415821,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 3,
+          "fuel": 98.6839589771018,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 8,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 85.6999999999964,
+          "velocity": [
+            -0.00635489635169506,
+            -0.00773797323927283
+          ],
+          "x": 206.861419677734,
+          "y": 15.4660205841064
+        },
+        {
+          "angle": 2.14596343040466,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 3,
+          "fuel": 98.1994295245229,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 92.3348560333252,
+          "id": 9,
+          "integrity": 94.3045833110809,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "РЫБАЦКИЙ ПРИЧАЛ",
+              "x": 64.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "ФОНАРЬ МАЯКА",
+              "x": 173.0
+            }
+          ],
+          "time": 38.6166666666658,
+          "velocity": [
+            -0.931609630584717,
+            0.341268181800842
+          ],
+          "x": 69.0822143554688,
+          "y": -4.19018125534058
+        },
+        {
+          "angle": 0.0421437062323093,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.853945648647,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 10,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 82.5999999999966,
+          "velocity": [
+            -0.117345586419106,
+            -0.00265848054550588
+          ],
+          "x": 161.737884521484,
+          "y": 0.470337152481079
+        },
+        {
+          "angle": 0.0362740866839886,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 3,
+          "fuel": 98.9142995955551,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 11,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 76.7666666666636,
+          "velocity": [
+            -0.00398010900244117,
+            -0.00760851055383682
+          ],
+          "x": 203.812805175781,
+          "y": 0.323755264282227
+        },
+        {
+          "angle": -1.57211589813232,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 72.8158080768623,
+          "gas": 0.9000061430801,
+          "grounded": 1,
+          "health": 91.5071697235107,
+          "id": 12,
+          "integrity": 93.5610421895981,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "БИОСТАНЦИЯ",
+              "x": 71.5
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "ДОМ ЕГЕРЯ",
+              "x": 137.5
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            -1.5336863725679e-05,
+            -1.60986121500173e-06
+          ],
+          "x": 82.3889083862305,
+          "y": -2.43750548362732
+        },
+        {
+          "angle": 0.0286027286201715,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.0465017054612,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 13,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 104.283333333329,
+          "velocity": [
+            -0.0857842192053795,
+            -0.00443691667169333
+          ],
+          "x": 196.686599731445,
+          "y": 2.1053740978241
+        },
+        {
+          "angle": 0.0418515242636204,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 97.9007214093007,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 14,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 101.599999999996,
+          "velocity": [
+            -0.00143269263207912,
+            -0.00863284058868885
+          ],
+          "x": 200.823760986328,
+          "y": -3.73093867301941
+        },
+        {
+          "angle": -2.88431334495544,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.6182139421003,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 99.0,
+          "id": 15,
+          "integrity": 93.8251634836197,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ГОРНЫЙ ПОСТ",
+              "x": 24.5
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "ПРИЮТ",
+              "x": 148.5
+            }
+          ],
+          "time": 19.9500000000001,
+          "velocity": [
+            -0.0132196107879281,
+            -0.00562450895085931
+          ],
+          "x": 30.2885208129883,
+          "y": -0.992578446865082
+        },
+        {
+          "angle": -2.8627450466156,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.6645679212249,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 16,
+          "integrity": 97.5643448829651,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ТЁПЛЫЙ СКЛАД",
+              "x": 25.5
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "КОТЕЛЬНАЯ",
+              "x": 101.0
+            }
+          ],
+          "time": 21.1666666666667,
+          "velocity": [
+            -0.000781049253419042,
+            -0.000893984048161656
+          ],
+          "x": 31.6189746856689,
+          "y": -0.95309978723526
+        },
+        {
+          "angle": 0.0369455441832542,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 3,
+          "fuel": 98.3711648181322,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 17,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 87.2333333333297,
+          "velocity": [
+            -0.00198072008788586,
+            -0.00695908535271883
+          ],
+          "x": 223.303405761719,
+          "y": -2.64064526557922
+        },
+        {
+          "angle": 0.047800000756979,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 3,
+          "fuel": 97.8742934377134,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 18,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 88.2833333333296,
+          "velocity": [
+            -0.000666152394842356,
+            -0.0074038845486939
+          ],
+          "x": 174.848434448242,
+          "y": 1.3721227645874
+        },
+        {
+          "angle": 0.0427746400237083,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 4,
+          "fuel": 97.2444683703071,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 19,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 107.816666666662,
+          "velocity": [
+            0.000100799916253891,
+            -0.00773766729980707
+          ],
+          "x": 198.865921020508,
+          "y": -0.558079242706299
+        },
+        {
+          "angle": 0.0473517589271069,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 3,
+          "fuel": 97.2506906720786,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 20,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 85.3666666666631,
+          "velocity": [
+            -0.000402521836804226,
+            -0.00728321168571711
+          ],
+          "x": 181.272048950195,
+          "y": -3.56062436103821
+        },
+        {
+          "angle": 0.0334981940686703,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 81.8076266387469,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 21,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 69.0833333333307,
+          "velocity": [
+            -0.0213588401675224,
+            -0.00589292729273438
+          ],
+          "x": 171.729995727539,
+          "y": 0.410926014184952
+        },
+        {
+          "angle": 0.0329556465148926,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.1576608893996,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 22,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 84.4499999999965,
+          "velocity": [
+            -0.0173517130315304,
+            -0.00576499849557877
+          ],
+          "x": 170.249771118164,
+          "y": -4.85385704040527
+        },
+        {
+          "angle": 0.0334346555173397,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 97.6167142516161,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 23,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 93.3666666666627,
+          "velocity": [
+            -0.0190186481922865,
+            -0.00594576960429549
+          ],
+          "x": 221.232238769531,
+          "y": -4.67148494720459
+        },
+        {
+          "angle": -1.74659895896912,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 68.0180494875671,
+          "gas": 1.0,
+          "grounded": 0,
+          "health": 94.013521194458,
+          "id": 24,
+          "integrity": 92.3370190858841,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            0.000163581455126405,
+            8.65467245603213e-06
+          ],
+          "x": 75.1163177490234,
+          "y": -2.53777647018433
+        },
+        {
+          "angle": -1.57407212257385,
+          "braking": true,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 73.8267139949305,
+          "gas": 0.0,
+          "grounded": 1,
+          "health": 58.0,
+          "id": 25,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            -0.111841320991516,
+            -0.00195966614410281
+          ],
+          "x": 70.2555923461914,
+          "y": -4.17958736419678
+        },
+        {
+          "angle": -1.44542348384857,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 75.031752508519,
+          "gas": 0.899999537809663,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 26,
+          "integrity": 90.684757232666,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            1.22193087008782e-05,
+            2.48610308517527e-06
+          ],
+          "x": 126.014450073242,
+          "y": -14.8174457550049
+        },
+        {
+          "angle": 2.48826766014099,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 4,
+          "fuel": 97.102914734945,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 27,
+          "integrity": 99.9142806529999,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 28.983333333333,
+          "velocity": [
+            -0.00514061329886317,
+            -0.00295036565512419
+          ],
+          "x": 40.2729988098145,
+          "y": -2.72545003890991
+        },
+        {
+          "angle": -2.9585177898407,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 98.4836488025369,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 28,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 21.1666666666667,
+          "velocity": [
+            7.75234220782295e-05,
+            -0.000150290099554695
+          ],
+          "x": 30.750394821167,
+          "y": -0.547294795513153
+        },
+        {
+          "angle": -2.95341825485229,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 98.3791880067919,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 29,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 2.01666666666666,
+              "litres": 300.0,
+              "name": "ЛЕСНОЙ ДОМ",
+              "x": 25.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "litres": 300.0,
+              "name": "ЛИСИЙ БРОД",
+              "x": 102.0
+            }
+          ],
+          "time": 20.9333333333334,
+          "velocity": [
+            -5.42479756404646e-05,
+            9.39792153076269e-05
+          ],
+          "x": 31.6618633270264,
+          "y": -0.979397416114807
+        },
+        {
+          "angle": 0.0692335292696953,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 98.4178524984202,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 30,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 82.3666666666633,
+          "velocity": [
+            -0.0369872562587261,
+            -0.00880950968712568
+          ],
+          "x": 189.296630859375,
+          "y": 4.94057273864746
+        },
+        {
+          "angle": -2.95570373535156,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 98.6744862004233,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 31,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "litres": 400.0,
+              "name": "БЕРЕГОВОЙ РЕЗЕРВ",
+              "x": 92.5
+            }
+          ],
+          "time": 17.9666666666669,
+          "velocity": [
+            -4.42657728854101e-05,
+            -8.07688193162903e-05
+          ],
+          "x": 31.5449237823486,
+          "y": -0.981850922107697
+        },
+        {
+          "angle": 0.0398540310561657,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 97.6806037492035,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 32,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 99.283333333329,
+          "velocity": [
+            -0.000176401779754087,
+            -0.00843316409736872
+          ],
+          "x": 195.326705932617,
+          "y": -1.85137867927551
+        },
+        {
+          "angle": 0.0420944504439831,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.3169021344421,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 33,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 91.2166666666628,
+          "velocity": [
+            -0.00286040222272277,
+            -0.0086620869114995
+          ],
+          "x": 190.338775634766,
+          "y": 11.056001663208
+        },
+        {
+          "angle": -1.48888492584229,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 69.9172911069556,
+          "gas": 0.913256804645062,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 34,
+          "integrity": 97.7607016563416,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ЛИНИЯ СВЯЗИ",
+              "x": 25.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "ДОМ МАСТЕРА",
+              "x": 101.0
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            0.0710523426532745,
+            0.0108387535437942
+          ],
+          "x": 33.5384674072266,
+          "y": -1.82266867160797
+        },
+        {
+          "angle": 0.0333935581147671,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 96.3602419589659,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 35,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 77.6499999999969,
+          "velocity": [
+            -0.00994382239878178,
+            -0.00603983830660582
+          ],
+          "x": 175.74072265625,
+          "y": -0.0938446149230003
+        },
+        {
+          "angle": 0.0411414429545403,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.2672619456226,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 36,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 105.166666666662,
+          "velocity": [
+            -0.0841794088482857,
+            0.00121431425213814
+          ],
+          "x": 195.737319946289,
+          "y": 8.07777500152588
+        },
+        {
+          "angle": 0.0448117852210999,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 98.5105603624524,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 37,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 84.8333333333298,
+          "velocity": [
+            -0.0605238899588585,
+            -0.00504537159577012
+          ],
+          "x": 187.710952758789,
+          "y": 1.4440610408783
+        },
+        {
+          "angle": 0.0444303974509239,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 4,
+          "fuel": 97.5411684902192,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 38,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 92.1833333333294,
+          "velocity": [
+            0.00301274424418807,
+            -0.00764955254271626
+          ],
+          "x": 194.802017211914,
+          "y": -2.1983106136322
+        },
+        {
+          "angle": -2.80134224891663,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 98.6108156500173,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 39,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "litres": 250.0,
+              "name": "КОТЕЛЬНАЯ",
+              "x": 90.5
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "litres": 300.0,
+              "name": "ГЕНЕРАТОРНАЯ",
+              "x": 171.5
+            }
+          ],
+          "time": 20.9000000000001,
+          "velocity": [
+            0.000277769839158282,
+            -0.000836440885905176
+          ],
+          "x": 29.8520412445068,
+          "y": 0.31887674331665
+        },
+        {
+          "angle": 0.0393588580191135,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 97.9522967540955,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 40,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 79.6833333333301,
+          "velocity": [
+            0.000939257384743541,
+            -0.000991100911051035
+          ],
+          "x": 195.305969238281,
+          "y": -3.31279110908508
+        },
+        {
+          "angle": 0.0546430237591267,
+          "braking": false,
+          "car": "bison",
+          "cargo": 4,
+          "fuel": 97.4945287127608,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 41,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 101.649999999996,
+          "velocity": [
+            -0.00183249032124877,
+            -0.00956952851265669
+          ],
+          "x": 215.292755126953,
+          "y": -0.134886622428894
+        },
+        {
+          "angle": -1.60100626945496,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 71.8293964586903,
+          "gas": 0.900000283400982,
+          "grounded": 1,
+          "health": 97.615442276001,
+          "id": 42,
+          "integrity": 98.809822678566,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "ЛИНИЯ ЗА РЕКОЙ",
+              "x": 103.5
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            -7.51642346585868e-07,
+            -6.13792337844643e-07
+          ],
+          "x": 68.3420944213867,
+          "y": 0.649800956249237
+        },
+        {
+          "angle": -1.77569103240967,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 69.0932148927384,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 43,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 2.01666666666666,
+              "litres": 250.0,
+              "name": "РЕЗЕРВ ПРИСТАНИ",
+              "x": 111.5
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            1.95222819456831e-05,
+            2.01827378987218e-06
+          ],
+          "x": 119.887145996094,
+          "y": 0.131143629550934
+        },
+        {
+          "angle": 0.0401187241077423,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 4,
+          "fuel": 96.8185477310276,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 44,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 225.516666666738,
+          "velocity": [
+            -0.000202736351639032,
+            -0.00939042400568724
+          ],
+          "x": 210.232116699219,
+          "y": 0.793256044387817
+        },
+        {
+          "angle": -1.65283465385437,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 73.9975459433618,
+          "gas": 0.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 45,
+          "integrity": 98.7838046550751,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Время заказа вышло",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 236.00000000008,
+          "velocity": [
+            -0.00021336467762012,
+            -3.14273893309291e-05
+          ],
+          "x": 75.251335144043,
+          "y": 1.01514399051666
+        },
+        {
+          "angle": -1.65533769130707,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 73.4669971825363,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 46,
+          "integrity": 99.155481338501,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Наблюдательный пост",
+              "x": 98.5
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            0.021550239995122,
+            -0.000429778447141871
+          ],
+          "x": 106.965454101562,
+          "y": -1.97962939739227
+        },
+        {
+          "angle": -1.77810037136078,
+          "braking": false,
+          "car": "bison",
+          "cargo": 5,
+          "fuel": 57.7979104318281,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 47,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            0.000629103451501578,
+            -0.000182086834684014
+          ],
+          "x": 85.0159149169922,
+          "y": -3.34814786911011
+        },
+        {
+          "angle": 0.0616655945777893,
+          "braking": false,
+          "car": "bison",
+          "cargo": 4,
+          "fuel": 96.6556990445626,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 48,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Егерский дом",
+              "required": true,
+              "x": 64.0
+            },
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Высокий пост",
+              "required": true,
+              "x": 130.0
+            }
+          ],
+          "time": 91.6666666666627,
+          "velocity": [
+            -0.000434875953942537,
+            -0.00681358156725764
+          ],
+          "x": 187.253326416016,
+          "y": 0.0223681535571814
+        },
+        {
+          "angle": -2.96745324134827,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 97.1344633477462,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 49,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 2.01666666666666,
+              "litres": 250.0,
+              "name": "Береговой резерв",
+              "required": true,
+              "x": 87.5
+            }
+          ],
+          "time": 46.6166666666653,
+          "velocity": [
+            0.000195068132597953,
+            -1.68459373526275e-05
+          ],
+          "x": 93.7702484130859,
+          "y": 0.338482081890106
+        },
+        {
+          "angle": -1.90273606777191,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 79.031797317388,
+          "gas": 0.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 50,
+          "integrity": 95.7482652664185,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Второй адрес",
+              "required": true,
+              "x": 202.0
+            }
+          ],
+          "time": 184.783333333373,
+          "velocity": [
+            0.00213470077142119,
+            0.000763597839977592
+          ],
+          "x": 113.537300109863,
+          "y": -2.29939723014832
+        },
+        {
+          "angle": 0.0539970621466637,
+          "braking": false,
+          "car": "bison",
+          "cargo": 4,
+          "fuel": 97.6571844523653,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 51,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 129.866666666662,
+          "velocity": [
+            -2.31809572142083e-05,
+            -0.00401645386591554
+          ],
+          "x": 269.260345458984,
+          "y": -1.24784064292908
+        },
+        {
+          "angle": -1.5623904466629,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 67.7000745794624,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 93.4169139862061,
+          "id": 52,
+          "integrity": 82.854833483696,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            0.00671316869556904,
+            0.000154082983499393
+          ],
+          "x": 54.647331237793,
+          "y": -1.91829895973206
+        },
+        {
+          "angle": 0.0689354762434959,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 93.7651061775172,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 53,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 2.01666666666666,
+              "litres": 200.0,
+              "name": "Резервная ёмкость",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 147.90000000001,
+          "velocity": [
+            0.00387457758188248,
+            -0.0031908443197608
+          ],
+          "x": 339.222320556641,
+          "y": -1.18026387691498
+        },
+        {
+          "angle": 0.0616432949900627,
+          "braking": false,
+          "car": "bison",
+          "cargo": 4,
+          "fuel": 93.5088161206414,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 54,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 102.083333333329,
+          "velocity": [
+            -0.000807294913101941,
+            -0.00361413671635091
+          ],
+          "x": 234.252883911133,
+          "y": -1.25362718105316
+        },
+        {
+          "angle": 3.0431809425354,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.9931464264885,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 94.3288822174072,
+          "id": 55,
+          "integrity": 94.3321272134781,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 90.9333333333295,
+          "velocity": [
+            -0.00277147931046784,
+            -0.00317721487954259
+          ],
+          "x": 192.497039794922,
+          "y": -1.6214371919632
+        },
+        {
+          "angle": -1.90315997600555,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 83.7247862427865,
+          "gas": 0.0,
+          "grounded": 1,
+          "health": 94.3483276367188,
+          "id": 56,
+          "integrity": 81.2232955694199,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 128.633333333328,
+          "velocity": [
+            0.00176234787795693,
+            -0.000480176560813561
+          ],
+          "x": 39.5468864440918,
+          "y": -1.85108363628387
+        },
+        {
+          "angle": 0.0672191455960274,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 93.4387370784739,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 57,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 2.01666666666666,
+              "litres": 200.0,
+              "name": "Резервная ёмкость",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 145.266666666674,
+          "velocity": [
+            0.00194293563254178,
+            -0.00396963115781546
+          ],
+          "x": 339.27587890625,
+          "y": -1.1787143945694
+        },
+        {
+          "angle": 0.0365499295294285,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 5,
+          "fuel": 92.771203903304,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 58,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 110.699999999995,
+          "velocity": [
+            0.00173735234420747,
+            -0.00439628725871444
+          ],
+          "x": 234.316909790039,
+          "y": -1.113396525383
+        },
+        {
+          "angle": -1.5408478975296,
+          "braking": false,
+          "car": "bison",
+          "cargo": 4,
+          "fuel": 70.2711905235107,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 59,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            -0.0358432568609715,
+            -0.00144970964174718
+          ],
+          "x": 200.294036865234,
+          "y": -2.55058002471924
+        },
+        {
+          "angle": -1.34552335739136,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 5,
+          "fuel": 73.2804606891058,
+          "gas": 0.6,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 60,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            -0.0112023269757628,
+            -0.00235605239868164
+          ],
+          "x": 53.2722969055176,
+          "y": -2.67188882827759
+        },
+        {
+          "angle": -2.95546245574951,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 98.6380933584743,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 61,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "litres": 200.0,
+              "name": "Резервная ёмкость",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 19.5000000000002,
+          "velocity": [
+            0.000139071969897486,
+            -0.000158158014528453
+          ],
+          "x": 35.9818077087402,
+          "y": -0.982038915157318
+        },
+        {
+          "angle": 0.0612036064267159,
+          "braking": false,
+          "car": "bison",
+          "cargo": 4,
+          "fuel": 93.7686934204459,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 62,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 101.483333333329,
+          "velocity": [
+            -0.000818698666989803,
+            -0.00277631566859782
+          ],
+          "x": 234.327697753906,
+          "y": -1.25579917430878
+        },
+        {
+          "angle": -3.02584433555603,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 5,
+          "fuel": 96.4556328912495,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 63,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 55.6166666666648,
+          "velocity": [
+            -0.0112046375870705,
+            0.0108893141150475
+          ],
+          "x": 111.059761047363,
+          "y": -2.31657886505127
+        },
+        {
+          "angle": -1.47940254211426,
+          "braking": false,
+          "car": "bison",
+          "cargo": 4,
+          "fuel": 72.4635371341807,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 64,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            -0.0358541198074818,
+            -0.00285600451752543
+          ],
+          "x": 195.254638671875,
+          "y": -2.8326256275177
+        },
+        {
+          "angle": 0.0366113483905792,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 93.2378023422154,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 65,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 149.983333333345,
+          "velocity": [
+            -4.03712292609271e-05,
+            -0.00271006068214774
+          ],
+          "x": 339.296234130859,
+          "y": -1.17821967601776
+        },
+        {
+          "angle": 0.0679065138101578,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 95.0828955203025,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 66,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 2.01666666666666,
+              "litres": 200.0,
+              "name": "Резервная ёмкость",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 106.099999999995,
+          "velocity": [
+            0.00447328435257077,
+            -0.00318654719740152
+          ],
+          "x": 234.308746337891,
+          "y": -1.18010878562927
+        },
+        {
+          "angle": -1.3695672750473,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 5,
+          "fuel": 57.9490556573436,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 67,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            -0.0596362464129925,
+            -0.0125083792954683
+          ],
+          "x": 39.2971343994141,
+          "y": -2.68602776527405
+        },
+        {
+          "angle": 3.11954927444458,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 20.9145641686646,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 68,
+          "integrity": 91.3189985752106,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Второй адрес",
+              "required": true,
+              "x": 236.0
+            }
+          ],
+          "time": 56.4166666666647,
+          "velocity": [
+            -0.0183799788355827,
+            -0.0252660643309355
+          ],
+          "x": 111.938369750977,
+          "y": -1.62619066238403
+        },
+        {
+          "angle": 0.0375031605362892,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 92.948091706191,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 69,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 156.33333333335,
+          "velocity": [
+            0.000684299564454705,
+            -0.00303139956668019
+          ],
+          "x": 339.265594482422,
+          "y": -1.17500567436218
+        },
+        {
+          "angle": -1.5566703081131,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 77.3950750416819,
+          "gas": 0.0,
+          "grounded": 1,
+          "health": 93.4169139862061,
+          "id": 70,
+          "integrity": 82.8529833555222,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Время заказа вышло",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 180.000000000035,
+          "velocity": [
+            -0.000109036831418052,
+            -2.3553118808195e-05
+          ],
+          "x": 54.6192436218262,
+          "y": -1.9195454120636
+        },
+        {
+          "angle": 3.11409401893616,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 97.1062004330014,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 71,
+          "integrity": 90.4010045528412,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Второй адрес",
+              "required": true,
+              "x": 237.0
+            }
+          ],
+          "time": 55.1999999999981,
+          "velocity": [
+            -0.00359729304909706,
+            -0.00858637597411871
+          ],
+          "x": 111.800270080566,
+          "y": -1.63109087944031
+        }
+      ]
+    },
+    "gear35": {
+      "completed": 34,
+      "won": 2,
+      "rows": [
+        {
+          "angle": 0.0479596331715584,
+          "braking": true,
+          "car": "rover",
+          "cargo": 1,
+          "fuel": 93.090842138192,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 4,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            0.000380372599465773,
+            -0.000400840770453215
+          ],
+          "x": 194.149307250977,
+          "y": -1.41071772575378
+        },
+        {
+          "angle": 0.042301844805479,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.643104172538,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 7,
+          "integrity": 98.9553509950638,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ДЕЖУРНЫЙ СКЛАД",
+              "x": 23.0
+            }
+          ],
+          "time": 95.6499999999959,
+          "velocity": [
+            -0.0112719610333443,
+            -0.00626708986237645
+          ],
+          "x": 184.2412109375,
+          "y": 2.87342548370361
+        },
+        {
+          "angle": -2.89060425758362,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 3,
+          "fuel": 98.0783592136496,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 92.3818359375,
+          "id": 9,
+          "integrity": 94.3762489557266,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "РЫБАЦКИЙ ПРИЧАЛ",
+              "x": 64.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "ФОНАРЬ МАЯКА",
+              "x": 173.0
+            }
+          ],
+          "time": 39.7166666666657,
+          "velocity": [
+            -0.000252974190516397,
+            -4.39881878264714e-05
+          ],
+          "x": 71.6950836181641,
+          "y": -3.5911910533905
+        },
+        {
+          "angle": -1.4126124382019,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 72.824735229111,
+          "gas": 0.900000581913037,
+          "grounded": 1,
+          "health": 84.8556957244873,
+          "id": 12,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "БИОСТАНЦИЯ",
+              "x": 71.5
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "ДОМ ЕГЕРЯ",
+              "x": 137.5
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            -1.48839876601414e-06,
+            -2.21501565533799e-07
+          ],
+          "x": 79.912841796875,
+          "y": -2.7807445526123
+        },
+        {
+          "angle": -2.17187690734863,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.8581204447126,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 92.5093898773193,
+          "id": 15,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ГОРНЫЙ ПОСТ",
+              "x": 24.5
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "ПРИЮТ",
+              "x": 148.5
+            }
+          ],
+          "time": 18.3000000000002,
+          "velocity": [
+            0.069612056016922,
+            -0.0191066469997168
+          ],
+          "x": 32.2502861022949,
+          "y": -1.58016860485077
+        },
+        {
+          "angle": -2.78566074371338,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.790451999188,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 16,
+          "integrity": 97.7460746765137,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ТЁПЛЫЙ СКЛАД",
+              "x": 25.5
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "КОТЕЛЬНАЯ",
+              "x": 101.0
+            }
+          ],
+          "time": 20.0333333333335,
+          "velocity": [
+            0.000285560527117923,
+            -0.000255614635534585
+          ],
+          "x": 32.1002159118652,
+          "y": -0.903178632259369
+        },
+        {
+          "angle": -1.59214341640472,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 67.9889073039788,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 91.9501552581787,
+          "id": 24,
+          "integrity": 88.4410256147385,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            -1.78004593180958e-05,
+            3.53904874828004e-06
+          ],
+          "x": 74.3530883789062,
+          "y": -2.52157020568848
+        },
+        {
+          "angle": -1.5683536529541,
+          "braking": true,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 73.7838127544232,
+          "gas": 0.0,
+          "grounded": 1,
+          "health": 58.0,
+          "id": 25,
+          "integrity": 99.567035317421,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            -0.11189042776823,
+            0.000158900482347235
+          ],
+          "x": 70.3915100097656,
+          "y": -4.18032503128052
+        },
+        {
+          "angle": -1.42074167728424,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 74.9289481198462,
+          "gas": 0.899967936551548,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 26,
+          "integrity": 95.9346029758453,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            -3.00388419418596e-05,
+            -1.0772419955174e-05
+          ],
+          "x": 125.436462402344,
+          "y": -14.9048271179199
+        },
+        {
+          "angle": 2.51269769668579,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 4,
+          "fuel": 97.213472136111,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 27,
+          "integrity": 99.6639964580536,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 29.8333333333329,
+          "velocity": [
+            0.0237189717590809,
+            0.0073876241222024
+          ],
+          "x": 38.7512550354004,
+          "y": -2.4407045841217
+        },
+        {
+          "angle": -2.95553731918335,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 98.5476034333393,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 28,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 20.8500000000001,
+          "velocity": [
+            0.0011058998061344,
+            -0.000843769579660147
+          ],
+          "x": 30.731237411499,
+          "y": -0.547787308692932
+        },
+        {
+          "angle": -2.92863821983337,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 98.3858419104748,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 29,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 2.01666666666666,
+              "litres": 300.0,
+              "name": "ЛЕСНОЙ ДОМ",
+              "x": 25.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "litres": 300.0,
+              "name": "ЛИСИЙ БРОД",
+              "x": 102.0
+            }
+          ],
+          "time": 20.9333333333334,
+          "velocity": [
+            0.00197172281332314,
+            -0.000897227029781789
+          ],
+          "x": 31.2107200622559,
+          "y": -0.960378408432007
+        },
+        {
+          "angle": -1.41078019142151,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 64.177376597592,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 31,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "litres": 400.0,
+              "name": "БЕРЕГОВОЙ РЕЗЕРВ",
+              "x": 92.5
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            -0.0335437320172787,
+            -0.00401921011507511
+          ],
+          "x": 35.7018547058105,
+          "y": -2.49023842811584
+        },
+        {
+          "angle": -1.4369558095932,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 69.9317879649502,
+          "gas": 0.899996145128534,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 34,
+          "integrity": 97.531786441803,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ЛИНИЯ СВЯЗИ",
+              "x": 25.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "ДОМ МАСТЕРА",
+              "x": 101.0
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            -1.24579346447717e-05,
+            -1.38667246574187e-06
+          ],
+          "x": 33.4871520996094,
+          "y": -1.89069545269012
+        },
+        {
+          "angle": -2.95541882514954,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 98.6320473960582,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 39,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "litres": 250.0,
+              "name": "КОТЕЛЬНАЯ",
+              "x": 90.5
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "litres": 300.0,
+              "name": "ГЕНЕРАТОРНАЯ",
+              "x": 171.5
+            }
+          ],
+          "time": 20.6666666666668,
+          "velocity": [
+            0.000250603596214205,
+            -0.000167803242220543
+          ],
+          "x": 30.5694751739502,
+          "y": 0.167864099144936
+        },
+        {
+          "angle": 0.0659999027848244,
+          "braking": false,
+          "car": "rover",
+          "cargo": 2,
+          "fuel": 98.1982983632972,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 42,
+          "integrity": 91.0301359891891,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ЛИНИЯ ЗА РЕКОЙ",
+              "x": 103.5
+            }
+          ],
+          "time": 105.799999999995,
+          "velocity": [
+            -0.0127056781202555,
+            -0.00677026435732841
+          ],
+          "x": 203.813446044922,
+          "y": 5.84696340560913
+        },
+        {
+          "angle": -2.94553685188293,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 98.5488301394205,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 43,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 2.01666666666666,
+              "litres": 250.0,
+              "name": "РЕЗЕРВ ПРИСТАНИ",
+              "x": 111.5
+            }
+          ],
+          "time": 51.916666666665,
+          "velocity": [
+            -3.5386426588957e-06,
+            6.76919589750469e-05
+          ],
+          "x": 117.977378845215,
+          "y": 1.58197152614594
+        },
+        {
+          "angle": -1.59568750858307,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 73.6156199157325,
+          "gas": 0.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 45,
+          "integrity": 99.2042264938354,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Время заказа вышло",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 236.00000000008,
+          "velocity": [
+            4.19934731326066e-05,
+            7.8518278314732e-06
+          ],
+          "x": 76.3464279174805,
+          "y": 1.04202771186829
+        },
+        {
+          "angle": -1.65551722049713,
+          "braking": false,
+          "car": "rover",
+          "cargo": 3,
+          "fuel": 73.4856951905402,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 46,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Наблюдательный пост",
+              "x": 98.5
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            0.020236000418663,
+            -0.000810907746199518
+          ],
+          "x": 107.081962585449,
+          "y": -1.98885321617126
+        },
+        {
+          "angle": -1.77963304519653,
+          "braking": false,
+          "car": "bison",
+          "cargo": 5,
+          "fuel": 57.8030177470698,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 47,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            -0.000465242832433432,
+            -0.000180594666744582
+          ],
+          "x": 85.2285690307617,
+          "y": -3.36181688308716
+        },
+        {
+          "angle": -2.9631814956665,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 97.3409646025304,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 49,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 2.01666666666666,
+              "litres": 250.0,
+              "name": "Береговой резерв",
+              "required": true,
+              "x": 87.5
+            }
+          ],
+          "time": 45.1166666666654,
+          "velocity": [
+            4.84639713249635e-06,
+            5.69905314478092e-05
+          ],
+          "x": 93.8359985351562,
+          "y": 0.334283649921417
+        },
+        {
+          "angle": 3.12015509605408,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 97.2156967390981,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 50,
+          "integrity": 98.219776391983,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Второй адрес",
+              "required": true,
+              "x": 202.0
+            }
+          ],
+          "time": 52.766666666665,
+          "velocity": [
+            0.043497696518898,
+            0.0253539495170116
+          ],
+          "x": 112.006790161133,
+          "y": -1.63144993782043
+        },
+        {
+          "angle": -2.0509934425354,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.5830460534604,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 52,
+          "integrity": 84.4366595745087,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 27.0666666666664,
+          "velocity": [
+            -0.0906113535165787,
+            0.0135959982872009
+          ],
+          "x": 54.3003883361816,
+          "y": -1.9039055109024
+        },
+        {
+          "angle": 3.03098750114441,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.907868263073,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 55,
+          "integrity": 89.2801178693771,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 91.6333333333294,
+          "velocity": [
+            0.169284120202065,
+            0.11310613155365
+          ],
+          "x": 192.67024230957,
+          "y": -1.6386786699295
+        },
+        {
+          "angle": -1.90149009227753,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 88.4121149586974,
+          "gas": 0.0,
+          "grounded": 1,
+          "health": 93.2333126068115,
+          "id": 56,
+          "integrity": 85.1968393325806,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 94.7166666666626,
+          "velocity": [
+            0.00960514787584543,
+            0.000207954013603739
+          ],
+          "x": 39.545711517334,
+          "y": -1.85091328620911
+        },
+        {
+          "angle": -1.51712203025818,
+          "braking": false,
+          "car": "bison",
+          "cargo": 4,
+          "fuel": 70.1929115468307,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 59,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            0.000640378159005195,
+            5.60145672352519e-05
+          ],
+          "x": 199.664947509766,
+          "y": -2.57429146766663
+        },
+        {
+          "angle": -1.35880982875824,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 5,
+          "fuel": 73.2746336159935,
+          "gas": 0.6,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 60,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            0.0189442858099937,
+            0.00369405327364802
+          ],
+          "x": 53.2092475891113,
+          "y": -2.67379212379456
+        },
+        {
+          "angle": -2.955397605896,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 98.6610430129018,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 61,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "litres": 200.0,
+              "name": "Резервная ёмкость",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 19.3000000000002,
+          "velocity": [
+            0.000148598090163432,
+            -0.000221436479478143
+          ],
+          "x": 35.9812088012695,
+          "y": -0.982188880443573
+        },
+        {
+          "angle": -3.04509520530701,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 5,
+          "fuel": 96.5448418119791,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 63,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 55.2999999999981,
+          "velocity": [
+            -0.0230936296284199,
+            0.0112564647570252
+          ],
+          "x": 111.08154296875,
+          "y": -2.31084179878235
+        },
+        {
+          "angle": 0.00418003182858229,
+          "braking": false,
+          "car": "bison",
+          "cargo": 4,
+          "fuel": 76.7597189321383,
+          "gas": 0.531980474165641,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 64,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "velocity": [
+            -0.000374877388821915,
+            -0.000452050589956343
+          ],
+          "x": 183.946853637695,
+          "y": -1.61212694644928
+        },
+        {
+          "angle": -1.74411273002625,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 5,
+          "fuel": 72.407231273551,
+          "gas": 0.6,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 67,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 249.983333333424,
+          "velocity": [
+            -5.09306446474511e-05,
+            4.64881532025174e-06
+          ],
+          "x": 36.8786506652832,
+          "y": -2.68999838829041
+        },
+        {
+          "angle": 3.12849974632263,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 21.0747526269641,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 68,
+          "integrity": 94.6548912525177,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Второй адрес",
+              "required": true,
+              "x": 236.0
+            }
+          ],
+          "time": 55.2666666666648,
+          "velocity": [
+            0.287170916795731,
+            0.0917749479413033
+          ],
+          "x": 112.23120880127,
+          "y": -1.60918378829956
+        },
+        {
+          "angle": -1.95541024208069,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.7248730843446,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 93.2697601318359,
+          "id": 70,
+          "integrity": 88.9496599435806,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 25.9499999999998,
+          "velocity": [
+            0.00109122903086245,
+            -0.000256220868322998
+          ],
+          "x": 53.6225852966309,
+          "y": -1.84159731864929
+        },
+        {
+          "angle": -3.09306740760803,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 97.0735048609426,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 71,
+          "integrity": 92.8421459197998,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Второй адрес",
+              "required": true,
+              "x": 237.0
+            }
+          ],
+          "time": 55.5666666666648,
+          "velocity": [
+            0.196588933467865,
+            0.168502181768417
+          ],
+          "x": 112.079437255859,
+          "y": -1.58268976211548
+        }
+      ]
+    },
+    "contact-cases35": {
+      "completed": 15,
+      "won": 6,
+      "rows": [
+        {
+          "angle": 0.0861630737781525,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 1,
+          "fuel": 93.2744588509251,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 4,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Механик и фургон на базе",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 115.483333333328,
+          "tow": {
+            "a": 0.0946251526474953,
+            "cargo": [],
+            "elapsed": 115.483339356259,
+            "fluid": 0.0,
+            "fuel": 98.6141999276792,
+            "health": 68.0,
+            "heat": 25.0,
+            "integrity": 100.0,
+            "leak": false,
+            "low": false,
+            "p": [
+              187.326721191406,
+              -1.44257080554962
+            ],
+            "snap_count": 0,
+            "total_lost": 0,
+            "v": [
+              0.473647773265839,
+              0.0193107202649117
+            ],
+            "w": -0.00858420692384243,
+            "wheels": [
+              {
+                "a": -2.58116292953491,
+                "p": [
+                  185.918426513672,
+                  -0.891969680786133
+                ],
+                "v": [
+                  0.477263033390045,
+                  0.0318543687462807
+                ],
+                "w": 0.869696855545044
+              },
+              {
+                "a": -2.52820944786072,
+                "p": [
+                  188.618896484375,
+                  -0.769213557243347
+                ],
+                "v": [
+                  0.478120803833008,
+                  0.0113039184361696
+                ],
+                "w": 0.871038317680359
+              }
+            ]
+          },
+          "tow_brake": true,
+          "velocity": [
+            0.294764250516891,
+            -0.0146818812936544
+          ],
+          "x": 194.252212524414,
+          "y": -1.4044862985611
+        },
+        {
+          "angle": 0.050278153270483,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.5704416784179,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 7,
+          "integrity": 96.8990914821625,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ДЕЖУРНЫЙ СКЛАД",
+              "x": 23.0
+            }
+          ],
+          "time": 96.3666666666625,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            0.0101278405636549,
+            -0.00495378114283085
+          ],
+          "x": 184.290603637695,
+          "y": 2.88720154762268
+        },
+        {
+          "angle": 0.065645270049572,
+          "attached": false,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 3,
+          "fuel": 98.5041937391022,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 97.4775638580322,
+          "id": 9,
+          "integrity": 94.886226773262,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "РЫБАЦКИЙ ПРИЧАЛ",
+              "x": 64.0
+            },
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ФОНАРЬ МАЯКА",
+              "x": 173.0
+            }
+          ],
+          "time": 87.3999999999963,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            -0.00235759257338941,
+            -0.00415512500330806
+          ],
+          "x": 194.747116088867,
+          "y": -1.55249810218811
+        },
+        {
+          "angle": -1.56395065784454,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 70.5388753078728,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 94.6880989074707,
+          "id": 12,
+          "integrity": 94.5000901222229,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "БИОСТАНЦИЯ",
+              "x": 71.5
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "ДОМ ЕГЕРЯ",
+              "x": 137.5
+            }
+          ],
+          "time": 249.983333333424,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            1.38406824135018e-06,
+            2.35382481150737e-06
+          ],
+          "x": 86.6547622680664,
+          "y": -1.98251497745514
+        },
+        {
+          "angle": 0.051783349364996,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 97.9354585934205,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 15,
+          "integrity": 98.9888589382172,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ГОРНЫЙ ПОСТ",
+              "x": 24.5
+            },
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ПРИЮТ",
+              "x": 148.5
+            }
+          ],
+          "time": 110.549999999995,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            -0.0384459421038628,
+            -0.00381714315153658
+          ],
+          "x": 205.718551635742,
+          "y": -7.71471357345581
+        },
+        {
+          "angle": 0.0524757951498032,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.1836480146107,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 16,
+          "integrity": 98.7615194320679,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "ТЁПЛЫЙ СКЛАД",
+              "x": 25.5
+            },
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "КОТЕЛЬНАЯ",
+              "x": 101.0
+            }
+          ],
+          "time": 90.1499999999962,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            -0.0123349484056234,
+            -0.00333290849812329
+          ],
+          "x": 168.249237060547,
+          "y": 3.76680088043213
+        },
+        {
+          "angle": -1.56503081321716,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 68.1294860197366,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 24,
+          "integrity": 84.3015441894531,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            -0.000706024002283812,
+            -5.82634238526225e-05
+          ],
+          "x": 78.9075241088867,
+          "y": -2.55120635032654
+        },
+        {
+          "angle": -1.38514864444733,
+          "attached": false,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 4,
+          "fuel": 78.0061498538857,
+          "gas": 0.6,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 27,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            0.000317010038997978,
+            5.67801434954163e-05
+          ],
+          "x": 115.387985229492,
+          "y": -5.92846441268921
+        },
+        {
+          "angle": 0.0644586235284805,
+          "attached": false,
+          "braking": false,
+          "car": "bison",
+          "cargo": 4,
+          "fuel": 95.8551995249524,
+          "gas": 0.0,
+          "grounded": 3,
+          "health": 100.0,
+          "id": 48,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Егерский дом",
+              "required": true,
+              "x": 64.0
+            },
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Высокий пост",
+              "required": true,
+              "x": 130.0
+            }
+          ],
+          "time": 96.4499999999958,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            -0.000904184707906097,
+            -0.00430248724296689
+          ],
+          "x": 187.271148681641,
+          "y": 0.0321269854903221
+        },
+        {
+          "angle": -1.62272262573242,
+          "attached": false,
+          "braking": false,
+          "car": "tanker",
+          "cargo": 3,
+          "fuel": 69.6319784161327,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 49,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 2.01666666666666,
+              "litres": 250.0,
+              "name": "Береговой резерв",
+              "required": true,
+              "x": 87.5
+            }
+          ],
+          "time": 249.983333333424,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            -9.85423685051501e-06,
+            -1.58463322463831e-07
+          ],
+          "x": 103.482276916504,
+          "y": -0.763702511787415
+        },
+        {
+          "angle": -1.41180610656738,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 72.6639966991681,
+          "gas": 0.899993806321436,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 50,
+          "integrity": 99.7103445529938,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "done": true,
+              "elapsed": 1.3,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            },
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Второй адрес",
+              "required": true,
+              "x": 202.0
+            }
+          ],
+          "time": 249.983333333424,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            5.8931818784913e-06,
+            -1.10621340354555e-06
+          ],
+          "x": 118.084976196289,
+          "y": -3.90960383415222
+        },
+        {
+          "angle": -1.56753540039062,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 67.8969825232794,
+          "gas": 1.0,
+          "grounded": 1,
+          "health": 94.1977787017822,
+          "id": 52,
+          "integrity": 81.4864342212677,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [],
+          "time": 249.983333333424,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            0.000131622422486544,
+            5.45771399629302e-07
+          ],
+          "x": 59.5746040344238,
+          "y": -1.91177701950073
+        },
+        {
+          "angle": 1.96838974952698,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 98.0950117751942,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 55,
+          "integrity": 94.0643770694733,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 100.633333333329,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            0.189799085259438,
+            0.0169585328549147
+          ],
+          "x": 193.536315917969,
+          "y": -2.1691210269928
+        },
+        {
+          "angle": 2.77874493598938,
+          "attached": false,
+          "braking": false,
+          "car": "cedar",
+          "cargo": 5,
+          "fuel": 98.1790709889712,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 67,
+          "integrity": 100.0,
+          "low": true,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Машина перевернулась",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [
+            {
+              "done": false,
+              "elapsed": 0.0,
+              "name": "Дальний пост",
+              "required": true,
+              "x": 106.0
+            }
+          ],
+          "time": 26.1999999999998,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            0.284218430519104,
+            0.199301689863205
+          ],
+          "x": 38.497257232666,
+          "y": -1.87872552871704
+        },
+        {
+          "angle": -1.71571683883667,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 4,
+          "fuel": 77.5876755887832,
+          "gas": 0.0,
+          "grounded": 0,
+          "health": 100.0,
+          "id": 70,
+          "integrity": 76.5510548353195,
+          "low": false,
+          "mode": "rescue",
+          "outcome": {
+            "reason": "Время заказа вышло",
+            "won": false
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 180.000000000035,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            2.09489135158947e-05,
+            3.17604235533508e-06
+          ],
+          "x": 59.1177673339844,
+          "y": -1.91101789474487
+        }
+      ]
+    },
+    "final-stock35": {
+      "completed": 3,
+      "won": 3,
+      "rows": [
+        {
+          "angle": -0.000202716357307509,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 1,
+          "fuel": 95.4781046950291,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 0,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 95.1499999999959,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            0.00495462911203504,
+            -0.0170167554169893
+          ],
+          "x": 244.345245361328,
+          "y": -1.28288102149963
+        },
+        {
+          "angle": 0.0914579853415489,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 1,
+          "fuel": 94.5208246312328,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 4,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Механик и фургон на базе",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 110.083333333328,
+          "tow": {
+            "a": 0.0946229174733162,
+            "cargo": [],
+            "elapsed": 110.083339074627,
+            "fluid": 0.0,
+            "fuel": 98.6789999310609,
+            "health": 68.0,
+            "heat": 25.0,
+            "integrity": 100.0,
+            "leak": false,
+            "low": false,
+            "p": [
+              187.557022094727,
+              -1.4304780960083
+            ],
+            "snap_count": 0,
+            "total_lost": 0,
+            "v": [
+              0.408009499311447,
+              0.0168700404465199
+            ],
+            "w": -0.00684213312342763,
+            "wheels": [
+              {
+                "a": -2.09482645988464,
+                "p": [
+                  186.148941040039,
+                  -0.881867170333862
+                ],
+                "v": [
+                  0.410819858312607,
+                  0.0253977403044701
+                ],
+                "w": 0.748336613178253
+              },
+              {
+                "a": -2.0702052116394,
+                "p": [
+                  188.849258422852,
+                  -0.758147180080414
+                ],
+                "v": [
+                  0.411642640829086,
+                  0.00981160439550877
+                ],
+                "w": 0.752841413021088
+              }
+            ]
+          },
+          "tow_brake": true,
+          "velocity": [
+            0.266068607568741,
+            -0.0266624577343464
+          ],
+          "x": 194.771789550781,
+          "y": -1.40485978126526
+        },
+        {
+          "angle": 0.0547668039798737,
+          "attached": false,
+          "braking": false,
+          "car": "rover",
+          "cargo": 1,
+          "fuel": 97.8266436568107,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": -1,
+          "integrity": 91.6006844043732,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 173.283333333363,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            -0.0273468755185604,
+            -0.00383739080280066
+          ],
+          "x": 434.230926513672,
+          "y": -1.20096719264984
+        }
+      ]
+    },
+    "final-gap35": {
+      "completed": 1,
+      "won": 1,
+      "rows": [
+        {
+          "angle": 0.0291027333587408,
+          "attached": false,
+          "braking": false,
+          "car": "scrambler",
+          "cargo": 4,
+          "fuel": 98.4330465643656,
+          "gas": 0.0,
+          "grounded": 2,
+          "health": 100.0,
+          "id": 1,
+          "integrity": 91.3938658237457,
+          "low": false,
+          "mode": "result",
+          "outcome": {
+            "reason": "Доставка принята",
+            "won": true
+          },
+          "sleep": false,
+          "stops": [],
+          "time": 79.4166666666634,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            -0.0042093163356185,
+            -0.00499621452763677
+          ],
+          "x": 208.326217651367,
+          "y": -11.1212301254272
+        }
+      ]
+    },
+    "water-starter35": {
+      "completed": 1,
+      "won": 0,
+      "rows": [
+        {
+          "angle": -1.53510797023773,
+          "attached": false,
+          "braking": true,
+          "car": "rover",
+          "cargo": 2,
+          "fuel": 96.4373329085402,
+          "gas": 0.0,
+          "grounded": 1,
+          "health": 100.0,
+          "id": 3,
+          "integrity": 100.0,
+          "low": false,
+          "mode": "drive",
+          "outcome": {},
+          "sleep": false,
+          "stops": [
+            {
+              "cargoIndex": 0.0,
+              "done": false,
+              "duration": 3.0,
+              "elapsed": 0.0,
+              "name": "УСТАНОВКА НАСОСА",
+              "x": 136.0
+            }
+          ],
+          "time": 249.983333333424,
+          "tow": {},
+          "tow_brake": false,
+          "velocity": [
+            -0.000148521285154857,
+            -0.00198683654889464
+          ],
+          "x": 43.1131973266602,
+          "y": -2.94491696357727
+        }
+      ]
+    }
+  },
+  "rolling_comparison": [
+    {
+      "distance": -0.220887184143066,
+      "gas": 0.15,
+      "kmh": -1.26872721612453,
+      "radius": 1.0
+    },
+    {
+      "distance": 6.31466627120972,
+      "gas": 0.577,
+      "kmh": 41.9099055290222,
+      "radius": 1.0
+    },
+    {
+      "distance": 10.9790906906128,
+      "gas": 1.0,
+      "kmh": 65.4337703704834,
+      "radius": 1.0
+    },
+    {
+      "distance": 0.950192928314209,
+      "gas": 0.15,
+      "kmh": 7.82013380527496,
+      "radius": 0.015
+    },
+    {
+      "distance": 6.56401586532593,
+      "gas": 0.577,
+      "kmh": 43.8719100952148,
+      "radius": 0.015
+    },
+    {
+      "distance": 11.3360090255737,
+      "gas": 1.0,
+      "kmh": 67.1086172103882,
+      "radius": 0.015
+    }
+  ],
+  "stage_notes": {
+    "campaign35": "Early prepared-vehicle sweep before final contact/tow corrections. Not a final campaign certification.",
+    "contact-cases35": "Focused factory vehicles with mud tires and correct world contact scale; remaining failures are not hidden.",
+    "final-stock35": "Final core stock ROVER generator/recovery and fixed trial ROVER.",
+    "final-gap35": "Prepared SCRAMBLER: motor2, suspension1, grip1, road tires.",
+    "water-starter35": "The current automatic driver still fails the water-kit delivery; human playability is not certified."
+  },
+  "prepared_unsigned_apk": {
+    "bytes": 26672996,
+    "sha256": "4751e90204923e26068c197fa7e0dfcb69ac213abf4e642f4e7ad9e6765a10cf",
+    "installable": false
+  },
+  "runtime_source_sha256": {
+    "godot/scripts/audio.gd": "f7049b606c9316811bc863291a64802a200ce15bc4e3cfe6113dfedc806df8a3",
+    "godot/scripts/boot.gd": "989b1c97450f5eb597130eaa97a2b3f523c74108b98329c98fbcbcfc77150ea6",
+    "godot/scripts/career35.gd": "6d6b309d86d51a59f7781a93b447b362bb227674b774fa12f301d9d9380d9d61",
+    "godot/scripts/coach35.gd": "d4e71a9870faa95623bafe0dfd2e37e38c0af683e39ef10a31991c9c13ae97fc",
+    "godot/scripts/data.gd": "73f9281549d5c1924fc0dc6a57d4e1550c0c2adb4a9b106f7b15599981e051bb",
+    "godot/scripts/landscape.gd": "219e13591109f2e6cff4765dfd387a24b73828715835a94a57d3ea4278fada2c",
+    "godot/scripts/main.gd": "0e23cb9ed3952174655f3424f9361ba19ff836cda1487e9b820931c1d80adbff",
+    "godot/scripts/rig.gd": "2939308307393462e4ed26d8343109fcc270dd07cb177843766051b87b3cee8c"
+  },
+  "signed_apk": {
+    "bytes": 26697013,
+    "sha256": "f2664f0ac56a2efba8687c19623e3f40f84c3326d400cc7d863f44c4f6d9e0b7",
+    "certificate_sha256": "212b9e9be2dfcfcb0280caa023809da14feb33aaebdbd37d3942be5793bb3f1c"
+  }
+}

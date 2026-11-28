@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build and sign the native Android game using the existing 0.33 signing identity."""
+"""Build and sign the native Android game using the pinned permanent release identity."""
 import hashlib,importlib.util,json,os,pathlib,re,shutil,subprocess,sys,zipfile,struct
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 TOOLS=ROOT/'.tools'
 signing=TOOLS/'dustrivo-signing/signing.properties'
 UNSIGNED='--unsigned' in sys.argv
-if not UNSIGNED and not signing.is_file():raise SystemExit('Restore the existing 0.33+ signing folder privately. No key will be generated.')
+if not UNSIGNED and not signing.is_file():raise SystemExit('Restore the pinned permanent signing folder privately. No key will be generated.')
 spec=importlib.util.spec_from_file_location('godot_bootstrap',ROOT/'scripts/bootstrap-godot.py')
 bootstrap=importlib.util.module_from_spec(spec);spec.loader.exec_module(bootstrap)
 binary,templates=bootstrap.prepare()
@@ -79,8 +79,8 @@ aligned=artifacts/'Dustrivo-0.35-aligned.apk';apk=artifacts/'Dustrivo-0.35.apk'
 subprocess.run([str(buildtools/'zipalign'),'-P','16','-f','4',str(unsigned),str(aligned)],env=env,check=True)
 subprocess.run([str(buildtools/'apksigner'),'sign','--ks',str(store),'--ks-key-alias',props['keyAlias'],'--ks-pass','env:DUSTRIVO_STORE_PASSWORD','--key-pass','env:DUSTRIVO_KEY_PASSWORD','--out',str(apk),str(aligned)],env=env,check=True)
 cert=subprocess.check_output([str(buildtools/'apksigner'),'verify','--print-certs',str(apk)],env=env,text=True)
-expected=(ROOT/'scripts/signing-certificate.sha256').read_text().strip();assert expected in cert,'0.33 signer mismatch'
+expected=(ROOT/'scripts/signing-certificate.sha256').read_text().strip();assert expected in cert,'Pinned release signer mismatch'
 verify_content(apk)
 sha=hashlib.sha256(apk.read_bytes()).hexdigest();(artifacts/'Dustrivo-0.35.apk.sha256').write_text(sha+'  Dustrivo-0.35.apk\n')
-print('PASS native APK: Godot engine, code36/version0.35, 72 roads/16 cars, no JS/HTML, no permissions, same signer as0.33, ZIP/content verified.',flush=True)
+print('PASS native APK: Godot engine, code36/version0.35, 72 roads/16 cars, no JS/HTML, no permissions, pinned permanent Release signer, ZIP/content verified.',flush=True)
 print('APK: '+str(apk),flush=True)
