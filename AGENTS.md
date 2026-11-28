@@ -6,7 +6,7 @@ The garage purchase API must use the previewed car ID, not silently the active c
 
 Additional checks: `tests/release35.gd`, `tests/boot35.gd`. The earlier 0.33/0.34 key was lost. Following the user's explicit earlier instruction to create a new key and their request to redo the project after the loss, a new permanent 0.35 key was generated with an explicit compatibility warning. It is ignored under `.tools/dustrivo-signing/`, with a private ZIP outside Git. Preserve this identity for future releases; never silently rotate it again. The public fingerprint is pinned in `scripts/signing-certificate.sha256`. 0.35 cannot update 0.33/0.34 in place; uninstalling old versions deletes their data.
 
-# Last published native game: 0.34 / code35
+# Historical native version: 0.34 / code35
 
 The user explicitly requested a full Godot migration after 0.33. The Android delivery now uses `godot/` (Godot 4.6.3, GDScript, Compatibility renderer); no WebView or JavaScript ships in that APK. Legacy Java/Canvas sources and their historical invariants below are retained for preservation and reference.
 

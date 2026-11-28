@@ -4328,8 +4328,8 @@
     "water-starter35": "The current automatic driver still fails the water-kit delivery; human playability is not certified."
   },
   "prepared_unsigned_apk": {
-    "bytes": 26672996,
-    "sha256": "4751e90204923e26068c197fa7e0dfcb69ac213abf4e642f4e7ad9e6765a10cf",
+    "bytes": 26673084,
+    "sha256": "5b0fbb05238cebe49df4a5191dd3e0c5829dc26787fc7ac728f9acad1d6b3f09",
     "installable": false
   },
   "runtime_source_sha256": {
